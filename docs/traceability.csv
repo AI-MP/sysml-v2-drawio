@@ -66,7 +66,7 @@ Behaviour,accept action,accept,AcceptActionUsage,accept-action-node,8.2.3.17,acc
 Behaviour,send action,send,SendActionUsage,send-action-node,8.2.3.17,send-action-node,=
 Behaviour,state def,state_def,StateDefinition,state-def,8.2.3.18,state-def,=
 Behaviour,state,state,StateUsage,state,8.2.3.18,state,=
-Behaviour,state with actions,state,StateUsage,state state-actions-compartment state-entry-action state-do-action state-exit-action,8.2.3.18,state state-actions-compartment state-entry-action state-do-action state-exit-action,=
+Behaviour,state with actions,state,StateUsage,state state-actions-compartment,8.2.3.18,state state-actions-compartment,=
 Behaviour,exhibit state,exhibit_state,ExhibitStateUsage,exhibit-state-usage,8.2.3.18,exhibit-state-usage,=
 Behaviour,succession,succession,SuccessionAsUsage,aflow-succession,8.2.3.17,aflow-succession,=
 Behaviour,succession with guard,succession,TransitionUsage,aflow-succession,8.2.3.17,aflow-succession,=
@@ -85,7 +85,7 @@ Behaviour,if action,if_action,IfActionUsage,if-else-action-node if-condition the
 Behaviour,while loop,while_loop,WhileLoopActionUsage,while-loop-action-node while-condition loop-body until-condition,8.2.3.17,while-loop-action-node while-condition loop-body until-condition,=
 Behaviour,for loop,for_loop,ForLoopActionUsage,for-loop-action-node iteration loop-body,8.2.3.17,for-loop-action-node iteration loop-body,=
 Behaviour,swimlane,swimlane,,swimlane,8.2.3.17,swimlane,=
-Behaviour,calc def,calc_def,CalculationDefinition,calc-def,8.2.3.19,calc-def,=
+Behaviour,calc def,calc_def,CalculationDefinition,calc-def parameters-compartment result-compartment,8.2.3.17 8.2.3.19,calc-def parameters-compartment result-compartment,=
 Behaviour,calc,calc,CalculationUsage,calc,8.2.3.19,calc,=
 Behaviour,state (reference),state,StateUsage,state-ref,8.2.3.18,state-ref,=
 Behaviour,entry (where the state machine starts),entry,ActionUsage,entry-action-1,8.2.3.18,entry-action,=
@@ -99,7 +99,7 @@ Behaviour,succession between states (dashed),succession,SuccessionAsUsage,st-suc
 Behaviour,binding (action parameters),binding,BindingConnectorAsUsage,binding-connection,8.2.3.13,binding-connection,=
 Behaviour,flow on a connection,flow,FlowUsage,flow-on-connection flow-node-r,8.2.3.16,flow-on-connection flow-node-r,D5
 Requirements and use cases,requirement def,requirement_def,RequirementDefinition,requirement-def,8.2.3.21,requirement-def,=
-Requirements and use cases,requirement def with doc,requirement_def,RequirementDefinition,requirement-def documentation-compartment require-constraints-compartment,8.2.3.4 8.2.3.21,requirement-def documentation-compartment require-constraints-compartment,=
+Requirements and use cases,requirement def with doc,requirement_def,RequirementDefinition,requirement-def documentation-compartment attributes-compartment require-constraints-compartment,8.2.3.4 8.2.3.7 8.2.3.21,requirement-def documentation-compartment attributes-compartment require-constraints-compartment,=
 Requirements and use cases,requirement,requirement,RequirementUsage,requirement documentation-compartment,8.2.3.4 8.2.3.21,requirement documentation-compartment,=
 Requirements and use cases,constraint def,constraint_def,ConstraintDefinition,constraint-def,8.2.3.20,constraint-def,=
 Requirements and use cases,constraint,constraint,ConstraintUsage,constraint,8.2.3.20,constraint,=
@@ -141,7 +141,7 @@ Relationships,redefinition ≈,redefinition,Redefinition,redefinition,8.2.3.6,re
 Relationships,composite membership (owner → part),composition,FeatureMembership,composite-feature-membership,8.2.3.6,composite-feature-membership,=
 Relationships,reference membership (owner → ref),reference,FeatureMembership,noncomposite-feature-membership,8.2.3.6,noncomposite-feature-membership,=
 Relationships,owned membership (namespace → member),membership,OwningMembership,owned-membership,8.2.3.5,owned-membership,=
-Relationships,import,import,NamespaceImport,import,8.2.3.5,import,=
+Relationships,import,import,MembershipImport,import,8.2.3.5,import,=
 Relationships,dependency,dependency,Dependency,binary-dependency,8.2.3.3,binary-dependency,=
 Relationships,connection,connect,ConnectionUsage,connection-graphical-1,8.2.3.13,connection-graphical,=
 Relationships,interface,interface,InterfaceUsage,interface-connection,8.2.3.14,interface-connection,=
@@ -153,7 +153,7 @@ Relationships,exhibit,exhibit,ExhibitStateUsage,exhibit-edge,8.2.3.18,exhibit-ed
 Relationships,annotation (comment link),annotation,Annotation,annotation-link,8.2.3.4,annotation-link,=
 Relationships,unowned membership (namespace → member),membership,Membership,unowned-membership,8.2.3.5,unowned-membership,=
 Relationships,import all members (::*),import,NamespaceImport,top-level-import,8.2.3.5,top-level-import,=
-Relationships,import recursively (::**),import,NamespaceImport,recursive-import,8.2.3.5,recursive-import,=
+Relationships,import recursively (::**),import,MembershipImport,recursive-import,8.2.3.5,recursive-import,=
 Relationships,n-ary dependency dot,dependency,Dependency,n-ary-association-dot,8.2.3.3,n-ary-association-dot,=
 Relationships,n-ary dependency · client link,dependency_client,Dependency,n-ary-dependency-client-link,8.2.3.3,n-ary-dependency-client-link,=
 Relationships,n-ary dependency · supplier link,dependency_supplier,Dependency,n-ary-dependency-supplier-link,8.2.3.3,n-ary-dependency-supplier-link,=
@@ -182,16 +182,16 @@ Views and metadata,viewpoint def,viewpoint_def,ViewpointDefinition,viewpoint-def
 Views and metadata,viewpoint,viewpoint,ViewpointUsage,viewpoint,8.2.3.26,viewpoint,=
 Views and metadata,expose,expose,MembershipExpose,expose-r,8.2.3.26,expose-r,=
 Views and metadata,expose all members (::*),expose,NamespaceExpose,toplevel-expose-r,8.2.3.26,toplevel-expose-r,=
-Views and metadata,expose recursively (::**),expose,NamespaceExpose,recursive-expose-r,8.2.3.26,recursive-expose-r,=
+Views and metadata,expose recursively (::**),expose,MembershipExpose,recursive-expose-r,8.2.3.26,recursive-expose-r,=
 Views and metadata,metadata def,metadata_def,MetadataDefinition,metadata-def,8.2.3.27,metadata-def,=
 Views and metadata,metadata (on an element),metadata,MetadataUsage,metadata-feature-annotation-node,8.2.3.27,metadata-feature-annotation-node,=
 Views and metadata,def with a user keyword (#),extended_def,Definition,extended-def,8.2.3.6,extended-def,=
 Views and metadata,usage with a user keyword (#),extended_usage,Usage,extended-usage,8.2.3.6,extended-usage,=
 Views and metadata,textual representation,rep,TextualRepresentation,textual-representation-node,8.2.3.4,textual-representation-node,=
 Starter templates,template · part decomposition,part_def,PartDefinition,part-def part composite-feature-membership,8.2.3.6 8.2.3.11,part-def part composite-feature-membership,C
-Starter templates,"template · interconnection (parts, ports, flow)",part,PartUsage,part port-l-1 port-r-1 pdh-2 connection-graphical-1 flow,8.2.3.11 8.2.3.12 8.2.3.13 8.2.3.16,part port-l port-r pdh connection-graphical flow,C
-Starter templates,template · action flow,start,ActionUsage,start-node action decision-node merge-node done-node aflow-succession,8.2.3.17,start-node action decision-node merge-node done-node aflow-succession,C
-Starter templates,template · state machine,state_def,StateDefinition,state-def state start-node st-succession-1 transition-1 state-entry-action,8.2.3.17 8.2.3.18,state-def state start-node st-succession transition state-entry-action,C
+Starter templates,"template · interconnection (parts, ports, flow)",part,PartUsage,part port-l-1 port-r-1 pdh-2 connection-graphical-1 flow-on-connection flow-node-r,8.2.3.11 8.2.3.12 8.2.3.13 8.2.3.16,part port-l port-r pdh connection-graphical flow-on-connection flow-node-r,C
+Starter templates,template · action flow,start,ActionUsage,start-node action decision-node merge-node done-node aflow-succession else-branch,8.2.3.17,start-node action decision-node merge-node done-node aflow-succession else-branch,C
+Starter templates,template · state machine,state_def,StateDefinition,state-def state start-node st-succession-1 transition-1 state-actions-compartment,8.2.3.17 8.2.3.18,state-def state start-node st-succession transition state-actions-compartment,C
 Starter templates,template · requirement with satisfy and verify,requirement,RequirementUsage,requirement documentation-compartment part verification satisfy-edge verify-relationship,8.2.3.4 8.2.3.11 8.2.3.21 8.2.3.24,requirement documentation-compartment part verification satisfy-edge verify-relationship,C
 Starter templates,template · use cases,actor,PartUsage,actor-1 use-case subject distinguished-parameter-link include-use-case-relationship,8.2.3.21 8.2.3.25,actor use-case subject distinguished-parameter-link include-use-case-relationship,C
 Starter templates,template · sequence (messages between lifelines),part,PartUsage,sq-part lifeline message,8.2.3.9 8.2.3.16,sq-part lifeline message,C

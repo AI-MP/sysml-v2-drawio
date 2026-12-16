@@ -23,7 +23,7 @@ NOTES = {
     "I1": "Interpretation: OMG pictures the arrows (pdh/pdv); which arrow means in or out on which border is ours "
           "(the arrow points into the owner for in, out of it for out).",
     "I2": "Interpretation: conjugation shown by ~ before the port type, as in the textual notation; no own picture.",
-    "I3": "The picture is in OMG's bnf/images but no grammar production refers to it.",
+    "I3": "Extension: a picture in OMG's bnf/images that no grammar production refers to (not normative).",
     "I4": "Keyword variant: the OMG picture with another keyword in the name compartment (allowed by its prefix rule).",
 }
 
@@ -98,8 +98,7 @@ OMG: dict[str, tuple[list[str], str]] = {
     "send action": (["send-action-node"], "="),
     "state def": (["state-def"], "="),
     "state": (["state"], "="),
-    "state with actions": (["state", "state-actions-compartment", "state-entry-action", "state-do-action",
-                            "state-exit-action"], "="),
+    "state with actions": (["state", "state-actions-compartment"], "="),
     "exhibit state": (["exhibit-state-usage"], "="),
     "succession": (["aflow-succession"], "="),
     "succession with guard": (["aflow-succession"], "="),
@@ -118,7 +117,7 @@ OMG: dict[str, tuple[list[str], str]] = {
     "while loop": (["while-loop-action-node", "while-condition", "loop-body", "until-condition"], "="),
     "for loop": (["for-loop-action-node", "iteration", "loop-body"], "="),
     "swimlane": (["swimlane"], "="),
-    "calc def": (["calc-def"], "="),
+    "calc def": (["calc-def", "parameters-compartment", "result-compartment"], "="),
     "calc": (["calc"], "="),
     "state (reference)": (["state-ref"], "="),
     "entry (where the state machine starts)": (["entry-action-1"], "="),
@@ -133,7 +132,8 @@ OMG: dict[str, tuple[list[str], str]] = {
     "flow on a connection": (["flow-on-connection", "flow-node-r"], "D5"),
     # 3 Requirements
     "requirement def": (["requirement-def"], "="),
-    "requirement def with doc": (["requirement-def", "documentation-compartment", "require-constraints-compartment"], "="),
+    "requirement def with doc": (["requirement-def", "documentation-compartment", "attributes-compartment",
+                                 "require-constraints-compartment"], "="),
     "requirement": (["requirement", "documentation-compartment"], "="),
     "constraint def": (["constraint-def"], "="),
     "constraint": (["constraint"], "="),
@@ -228,11 +228,11 @@ OMG: dict[str, tuple[list[str], str]] = {
     # 7 Templates
     "template · part decomposition": (["part-def", "part", "composite-feature-membership"], "C"),
     "template · interconnection (parts, ports, flow)": (["part", "port-l-1", "port-r-1", "pdh-2",
-                                                         "connection-graphical-1", "flow"], "C"),
+                                                         "connection-graphical-1", "flow-on-connection", "flow-node-r"], "C"),
     "template · action flow": (["start-node", "action", "decision-node", "merge-node", "done-node",
-                                "aflow-succession"], "C"),
+                                "aflow-succession", "else-branch"], "C"),
     "template · state machine": (["state-def", "state", "start-node", "st-succession-1", "transition-1",
-                                  "state-entry-action"], "C"),
+                                  "state-actions-compartment"], "C"),
     "template · requirement with satisfy and verify": (["requirement", "documentation-compartment", "part",
                                                         "verification", "satisfy-edge", "verify-relationship"], "C"),
     "template · use cases": (["actor-1", "use-case", "subject", "distinguished-parameter-link",

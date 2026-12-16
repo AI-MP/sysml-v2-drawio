@@ -56,9 +56,12 @@ picture and sub-clause: [docs/coverage.md](docs/coverage.md).
 
 - **Look:** a definition has square corners, a usage rounded ones, a reference is dashed. The `«keyword»` stands above
   the bold name; compartments sit under a line with an *italic* title. Line labels sit above the line.
-- **Shape data** (draw.io: *Edit Data*): every shape carries `kind` (e.g. `part_def`, `satisfy`), `metaclass` (the
-  SysML v2 metaclass, e.g. `PartDefinition`) and `library` (this library and its version). A tool that reads the
-  drawing can tell a part from a port without guessing from the picture.
+- **Shape data** (draw.io: *Edit Data*): every shape carries `kind` (e.g. `part_def`, `satisfy`) and `library`
+  (this library and its version), and, where one applies, `metaclass` (the SysML v2 metaclass, e.g. `PartDefinition`).
+  Drawing aids (swimlane, actor or subject link) have no single metaclass. A tool that reads the drawing can tell a
+  part from a port without guessing from the picture.
+- **Ports and parameters:** the arrow shows the direction (no arrow: no direction), so a parameter's label is just
+  `name : Type`. `~` before the type is a conjugated port. A dotted port is a reference to a port of a nested part.
 - **Nesting:** part, action, state, use case and package are containers: drop shapes into them.
 - **Templates:** the shapes in palette 7 are connected; drag one in and rename.
 
@@ -81,15 +84,21 @@ Per shape, the first code in [docs/coverage.md](docs/coverage.md):
 | D7 Info compartment | Only the inner corner rounded | All corners rounded |
 | D8 View frame | Right-hand corners and tab corner rounded | draw.io's UML frame (square corners, cut tab corner) |
 
-Not drawn: the 53 compartment pictures (you type compartments as text in the box) and the full declaration syntax
-(alias, prefixes) in the name compartment. The [whitepaper](docs/SysML-v2-Shape-Library-for-drawio_Whitepaper_v1.0.0.pdf) lists every OMG picture that is not used,
-and why.
+Notation choices: a transition label may leave out the effect, as the textual grammar allows. Concise keywords
+(*individual def*, *satisfy requirement*, …) are conventions (I4). `#Safety def` alone needs `Safety` to be semantic
+metadata. The dashed attribute and the event cross follow OMG pictures the grammar does not use: extensions (I3).
+
+Not drawn: 76 of the 272 pictures the grammar refers to, 54 of them compartments
+(you type compartments as text in the box), and the full declaration syntax (alias, prefixes) in the name compartment.
+Coverage counts the OMG pictures the shapes follow; it does not measure the conformance of a tool or a model. The
+[whitepaper](docs/SysML-v2-Shape-Library-for-drawio_Whitepaper_v1.0.0.pdf) lists every OMG picture that is not used, and why.
 
 ## How it was made
 
 The shapes, the generator and the checks were written with an AI coding assistant (Claude Code, by Anthropic),
 directed and reviewed by engineers at AI Marketplace. Every shape was then set side by side with its OMG picture and
-reviewed, by an AI reviewer (Codex, by OpenAI) and by our engineers; what they found was fixed before this release.
+reviewed, by an AI reviewer (Codex, by OpenAI) and by our engineers. A second review checked the text in the shapes
+and their metaclass tags against the grammar. What both found was fixed before this release.
 The whitepaper describes the sources, the method and every check.
 
 ## Check it yourself
@@ -97,7 +106,7 @@ The whitepaper describes the sources, the method and every check.
 | Step | How |
 |---|---|
 | 1. Files | `sha256sum -c CHECKSUMS.sha256` |
-| 2. OMG's sources | Clone `github.com/Systems-Modeling/SysML-v2-Release`, check out `9546486f49f7`. `bnf/SysML-graphical-bnf.kgbnf` must have SHA-256 `273eed9d4ada36f10de7d1fa816e66af5bd8796159797e1d892f8eff06516c97` |
+| 2. OMG's sources | Clone `github.com/Systems-Modeling/SysML-v2-Release`, check out `9546486f49f7`. `bnf/SysML-graphical-bnf.kgbnf` must have SHA-256 `273eed9d4ada36f10de7d1fa816e66af5bd8796159797e1d892f8eff06516c97` (CRLF line ends) or `f70506f9f0b89b473cb46cb37115216dfb309940d227ee1b8be1f9cfbbd0983e` (LF) |
 | 3. Rebuild and trace | Copy the grammar into `build/reference/omg-bnf/` and `bnf/images` into `build/reference/omg-bnf-images/`, then `python build/build_library.py` (Python 3.12). It checks every trace against OMG's files and writes the libraries under `build/`; with zlib 1.3.1 they are byte-identical to `libraries/` |
 | 4. Compare | `build/tools/crops.py` cuts each shape out of the overview, `build/tools/compare.cjs` sets it next to its OMG pictures (needs draw.io Desktop, Pillow, Node with Playwright) |
 | 5. Load | `node build/tools/verify.cjs <draw.io webapp folder> libraries out.png` loads every shape in draw.io's own editor; `build/tools/url_test.cjs` (same arguments) loads the libraries by URL, as a one-click link does |

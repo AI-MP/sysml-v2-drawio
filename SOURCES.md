@@ -13,15 +13,18 @@ What the SysML v2 Shape Library for draw.io 1.0.0 is drawn from, in which versio
 
 | File | SHA-256 |
 |---|---|
-| `bnf/SysML-graphical-bnf.kgbnf` | `273eed9d4ada36f10de7d1fa816e66af5bd8796159797e1d892f8eff06516c97` |
+| `bnf/SysML-graphical-bnf.kgbnf` (CRLF line ends, as checked out on Windows) | `273eed9d4ada36f10de7d1fa816e66af5bd8796159797e1d892f8eff06516c97` |
+| `bnf/SysML-graphical-bnf.kgbnf` (LF line ends) | `f70506f9f0b89b473cb46cb37115216dfb309940d227ee1b8be1f9cfbbd0983e` |
 
 - The grammar's comments name the sub-clause (`// Clause 8.2.3.x`) and its productions name their pictures
   (`<img src="images/NAME.svg">`). `build/traceability.py` reads both, so every row of `traceability.csv` names a
   picture that exists and the sub-clause and production that refer to it.
 - The OMG release 2026-10 of 9 December 2026 (commit `15e8a465123a86a928d0021febdcaddcd8294679`) has no change under
   `bnf/` since the commit above.
-- Coverage: 199 OMG pictures are drawn (197 of the 272 the grammar refers to, and 2 that are in `bnf/images` but not
-  in the grammar). 75 are not drawn, 53 of them compartments. 25 sub-clauses: 8.2.3.3 to 8.2.3.27.
+- Coverage: 198 OMG pictures are drawn (196 of the 272 the grammar refers to, and
+  2 that are in `bnf/images` but not in the grammar). 76 are not drawn, 54 of them
+  compartments. 25 sub-clauses: 8.2.3.3 to 8.2.3.27. Coverage counts the pictures the shapes follow; it does not measure
+  the conformance of a tool or a model.
 
 ## What is not copied
 
@@ -31,8 +34,8 @@ OMG's pictures are named by file name only. To compare, fetch them from OMG's re
 
 ## Open OMG issues that may change shapes
 
-SYSML2-59, SYSML2-63 and SYSML21-64 concern clause 8.2.3. If SysML 2.1 changes a shape, the generator is updated and
-the comparison run again.
+SYSML2-59 and SYSML21-64 (open) and SYSML2-63 (closed) concern clause 8.2.3. If SysML 2.1 changes a shape, the
+generator is updated and the comparison run again.
 
 ## Trademarks
 

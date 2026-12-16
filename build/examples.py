@@ -12,16 +12,17 @@ import html
 from pathlib import Path
 
 from build_library import (DASH, DIAMOND, DONE, DOWN, ENTRY_BOTTOM, ENTRY_LEFT, ENTRY_TOP, EXIT_BOTTOM, EXIT_RIGHT,
-                           EXIT_TOP, FILLED, FRAME, ACTOR, NO_HEADS, OPEN, START, COMPOSITE, link, node, port_style,
-                           vertex)
+                           EXIT_TOP, FRAME, ACTOR, NO_HEADS, OPEN, START, COMPOSITE, flow_on_connection, link, node,
+                           port_style, vertex)
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "examples" / "Mars-rover.drawio"
 
 
-def frame(cid: str, kind: str, name: str, w: float, h: float) -> str:
-    """The diagram frame around a view: the kind and name of the element it shows, in the tab."""
-    return vertex(cid, f"{kind} {name}", FRAME.replace("width=110", "width=230"), 0, 0, w, h)
+def frame(cid: str, name: str, w: float, h: float) -> str:
+    """The view frame around a page: «view» and the view's name in the tab (view-frame-name-compartment)."""
+    return vertex(cid, f"«view» {name}", FRAME.replace("width=110", "width=200"), 0, 0, w, h, kind="view",
+                  metaclass="ViewUsage")
 
 
 def port(cid: str, name: str, parent: str, side: str, direction: str, at: float) -> str:
@@ -31,7 +32,7 @@ def port(cid: str, name: str, parent: str, side: str, direction: str, at: float)
 
 
 def structure() -> list[str]:
-    c = [frame("f", "part def", "MarsRover", 900, 640)]
+    c = [frame("f", "roverStructure", 900, 640)]
     # Decomposition: the rover and its four subsystems.
     c.append(node("rv", "part def", "MarsRover", 355, 50, 190, usage=False, kind="part_def", metaclass="PartDefinition",
                   compartments=[("attributes", ["mass : MassValue", "maxSpeed : SpeedValue"])], h=90))
@@ -53,27 +54,27 @@ def structure() -> list[str]:
              container=True),
         port("imo-p", "powerIn", "imo", "left", "in", 0.2),
         port("imo-c", "cmdIn", "imo", "left", "in", 0.85),
-        link("f1", "«flow»<br>power", FILLED, "ipw-o", "imo-p", kind="flow", metaclass="FlowUsage", parent="ic"),
-        link("f2", "«flow»<br>driveCommand", FILLED, "ina-o", "imo-c", kind="flow", metaclass="FlowUsage", parent="ic"),
+        *flow_on_connection("f1", "«flow» power", "ipw-o", "imo-p", parent="ic"),
+        *flow_on_connection("f2", "«flow» driveCommand", "ina-o", "imo-c", parent="ic"),
     ]
     return c
 
 
 def behaviour() -> list[str]:
-    c = [frame("f", "package", "Behaviour", 900, 640)]
+    c = [frame("f", "roverBehaviour", 900, 640)]
     trans = dict(kind="transition", metaclass="TransitionUsage", parent="sm")
     c += [
         node("sm", "state def", "RoverModes", 40, 50, 560, 300, usage=False, kind="state_def", metaclass="StateDefinition",
              container=True),
-        vertex("s0", "", START, 25, 95, 20, 20, parent="sm", kind="start", metaclass="ActionUsage"),
-        node("idle", "state", "idle", 90, 70, 130, 70, kind="state", metaclass="StateUsage", parent="sm"),
-        node("drv", "state", "driving", 380, 70, 150, 70, kind="state", metaclass="StateUsage", parent="sm",
-             compartments=[("", ["do followRoute;"])]),
-        node("chg", "state", "charging", 90, 200, 130, 70, kind="state", metaclass="StateUsage", parent="sm"),
-        node("safe", "state", "safe", 380, 200, 150, 70, kind="state", metaclass="StateUsage", parent="sm",
-             compartments=[("", ["entry stopMotors;"])]),
+        vertex("s0", "", START, 25, 90, 20, 20, parent="sm", kind="start", metaclass="ActionUsage"),
+        node("idle", "state", "idle", 90, 60, 130, 80, kind="state", metaclass="StateUsage", parent="sm"),
+        node("drv", "state", "driving", 380, 60, 150, 80, kind="state", metaclass="StateUsage", parent="sm",
+             compartments=[("state actions", ["do followRoute;"])]),
+        node("chg", "state", "charging", 90, 200, 130, 80, kind="state", metaclass="StateUsage", parent="sm"),
+        node("safe", "state", "safe", 380, 200, 150, 80, kind="state", metaclass="StateUsage", parent="sm",
+             compartments=[("state actions", ["entry stopMotors;"])]),
         link("t0", "", OPEN, "s0", "idle", kind="succession", metaclass="SuccessionAsUsage", parent="sm"),
-        link("t1", "go [battery &gt; 20%]", OPEN, "idle", "drv", **trans,
+        link("t1", "go [batteryFraction &gt; 0.20]", OPEN, "idle", "drv", **trans,
              at="exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;verticalAlign=bottom"),
         link("t2", "arrived", OPEN, "drv", "idle", **trans,
              at="exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;verticalAlign=bottom"),
@@ -85,6 +86,7 @@ def behaviour() -> list[str]:
     ]
     # The action that 'driving' performs.
     dash = dict(kind="succession", metaclass="SuccessionAsUsage", dashed=DASH)
+    branch = dict(dash, metaclass="TransitionUsage")  # a guarded or else branch out of a decision
     c += [
         node("ad", "action def", "FollowRoute", 40, 380, 820, 230, usage=False, kind="action_def",
              metaclass="ActionDefinition", container=True),
@@ -98,8 +100,8 @@ def behaviour() -> list[str]:
         vertex("a1", "", DONE, 775, 114, 22, 22, parent="ad", kind="done", metaclass="ActionUsage"),
         link("s1", "", OPEN, "a0", "plan", parent="ad", **dash),
         link("s2", "", OPEN, "plan", "dec", parent="ad", **dash),
-        link("s3", "[obstacle]", OPEN, "dec", "avoid", parent="ad", **dash, at=f"{EXIT_TOP};{ENTRY_LEFT}"),
-        link("s4", "[else]", OPEN, "dec", "drive", parent="ad", **dash, at=f"{EXIT_BOTTOM};{ENTRY_LEFT}"),
+        link("s3", "[obstacle]", OPEN, "dec", "avoid", parent="ad", **branch, at=f"{EXIT_TOP};{ENTRY_LEFT}"),
+        link("s4", "else", OPEN, "dec", "drive", parent="ad", **branch, at=f"{EXIT_BOTTOM};{ENTRY_LEFT}"),
         link("s5", "", OPEN, "avoid", "mrg", parent="ad", **dash, at=f"{EXIT_RIGHT};{ENTRY_TOP}"),
         link("s6", "", OPEN, "drive", "mrg", parent="ad", **dash, at=f"{EXIT_RIGHT};{ENTRY_BOTTOM}"),
         link("s7", "", OPEN, "mrg", "log", parent="ad", **dash),
@@ -109,7 +111,7 @@ def behaviour() -> list[str]:
 
 
 def requirements() -> list[str]:
-    c = [frame("f", "package", "Requirements", 900, 640)]
+    c = [frame("f", "roverRequirements", 900, 640)]
     up = "exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryY=1;entryDy=0;entryDx=0;"
     c += [
         node("r1", "requirement", "slope : SlopeRequirement", 60, 60, 240, 90, kind="requirement",

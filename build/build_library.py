@@ -280,7 +280,8 @@ def _on_line_marker(head: str) -> str:
     tip = (
         '<path><move x="15" y="0.5"/><line x="27" y="5"/><line x="15" y="9.5"/><close/></path><fillstroke/>'
         if head == "filled"
-        else '<path><move x="17" y="0.5"/><line x="27" y="5"/><line x="17" y="9.5"/></path><stroke/>'
+        else f'<fillcolor color="{PAPER}"/><path><move x="15" y="0.5"/><line x="27" y="5"/><line x="15" y="9.5"/>'
+             '<line x="18" y="5"/><close/></path><fillstroke/>'
     )
     return stencil(
         f'<shape name="sysml2-on-line-{head}" w="40" h="10" aspect="variable" strokewidth="inherit"><connections/><background/>'
@@ -307,6 +308,8 @@ NO_HEADS = "startArrow=none;endArrow=none"
 OPEN = "startArrow=none;endArrow=open;endFill=0;endSize=10"
 TRIANGLE = "startArrow=none;endArrow=block;endFill=0;endSize=12"
 FILLED = "startArrow=none;endArrow=block;endFill=1;endSize=8"
+#: message: a closed hollow dart with a notch (message.svg); the open V stays for event lines.
+MESSAGE = "startArrow=none;endArrow=classic;endFill=0;endSize=10"
 DASH = "6 4"
 DOT = "2 3"
 
@@ -398,7 +401,7 @@ def port_entry(title: str, side: str, direction: str | None, name: str, *, dashe
     return Entry(title, [vertex("2", name, style, 0, 0, 14, 14, kind=kind, metaclass=metaclass)], 14, 14)
 
 
-PORT_NAMES = {"in": "fuelIn : Fuel", "out": "torqueOut : Torque", "inout": "data : Bus"}
+PORT_NAMES = {"in": "fuelIn : FuelPort", "out": "torqueOut : TorquePort", "inout": "data : BusPort"}
 
 
 def all_ports() -> list[Entry]:
@@ -407,12 +410,12 @@ def all_ports() -> list[Entry]:
     for side in ("left", "right", "top", "bottom"):
         for d in ("in", "out", "inout"):
             out.append(port_entry(f"port · {side} border · {d}", side, d, PORT_NAMES[d]))
-    out.append(port_entry("port (reference, on a nested part) · dotted", "left", "in", "fuelIn : Fuel", dashed=True))
+    out.append(port_entry("port (reference, on a nested part) · dotted", "left", "in", "fuelIn : FuelPort", dashed=True))
     for side, d in (("right", "out"), ("top", "in"), ("bottom", "out")):
         out.append(port_entry(f"port (reference) · {side} border · dotted", side, d, PORT_NAMES[d], dashed=True))
     out.append(port_entry("port, conjugated (~)", "left", "in", "fuelIn : ~FuelPort"))
     out.append(Entry("port (large, name inside)", [vertex(
-        "2", "fuelIn : Fuel", css("rounded=1;arcSize=30", TEXT, "horizontal=0;fontSize=9", f"fillColor={PAPER}", LINE,
+        "2", "fuelIn : FuelPort", css("rounded=1;arcSize=30", TEXT, "horizontal=0;fontSize=9", f"fillColor={PAPER}", LINE,
                                   "strokeWidth=1.1"), 0, 0, 20, 80, kind="port", metaclass="PortUsage")], 20, 80))
     return out
 
@@ -452,9 +455,9 @@ def part_with_ports() -> Entry:
     cells = [
         vertex("2", keyword_label("part", "engine : Engine"), box_style(usage=True, container=True), 7, 0, w, h,
                kind="part", metaclass="PartUsage"),
-        vertex("3", "fuelIn : Fuel", port_style("left", "in"), 0, 0.5, 14, 14, parent="2",
+        vertex("3", "fuelIn : FuelPort", port_style("left", "in"), 0, 0.5, 14, 14, parent="2",
                relative=True, offset=(-7, -7), kind="port", metaclass="PortUsage"),
-        vertex("4", "torqueOut : Torque", port_style("right", "out"), 1, 0.5, 14, 14, parent="2", relative=True,
+        vertex("4", "torqueOut : TorquePort", port_style("right", "out"), 1, 0.5, 14, 14, parent="2", relative=True,
                offset=(-7, -7), kind="port", metaclass="PortUsage"),
     ]
     return Entry("part with ports (example)", cells, w + 14, h)
@@ -466,9 +469,9 @@ def action_with_params() -> Entry:
     cells = [
         vertex("2", keyword_label("action", "generateTorque"), box_style(usage=True, container=True), 14, 0, w, h,
                kind="action", metaclass="ActionUsage"),
-        vertex("3", "in fuel : Fuel", port_style("left", "in", param=True), 0, 0.5, 14, 14, parent="2",
+        vertex("3", "fuel : Fuel", port_style("left", "in", param=True), 0, 0.5, 14, 14, parent="2",
                relative=True, offset=(-14, -7), kind="parameter", metaclass="ReferenceUsage"),
-        vertex("4", "out torque : Torque", port_style("right", "out", param=True), 1, 0.5, 14, 14, parent="2",
+        vertex("4", "torque : Torque", port_style("right", "out", param=True), 1, 0.5, 14, 14, parent="2",
                relative=True, offset=(0, -7), kind="parameter", metaclass="ReferenceUsage"),
     ]
     return Entry("action with parameters (example)", cells, w + 28, h)
@@ -502,10 +505,10 @@ def structure() -> Palette:
         box("item def", "item def", "Fuel", usage=False, kind="item_def", metaclass="ItemDefinition"),
         box("item", "item", "fuel : Fuel", usage=True, kind="item", metaclass="ItemUsage"),
         box("interface def", "interface def", "FuelInterface", usage=False, kind="interface_def",
-            metaclass="InterfaceDefinition", w=160, h=80, compartments=[("ends", ["end supplier : FuelPort", "end consumer : ~FuelPort"])]),
+            metaclass="InterfaceDefinition", w=160, h=80, compartments=[("ends", ["supplier : FuelPort", "consumer : ~FuelPort"])]),
         box("connection def", "connection def", "FuelLine", usage=False, kind="connection_def", metaclass="ConnectionDefinition"),
         box("enum def", "enum def", "Colour", usage=False, kind="enum_def", metaclass="EnumerationDefinition",
-            w=160, h=105, compartments=[("enums", ["red;", "green;", "blue;"])]),
+            w=160, h=105, compartments=[("enums", ["red", "green", "blue"])]),
         simple("comment", "Text of the comment.", NOTE, 160, 60, kind="comment", metaclass="Comment"),
         simple("documentation", note_head("«doc»", "Text of the documentation."), NOTE_HEAD, 160, 60, kind="doc", metaclass="Documentation"),
         simple("comment with keyword", note_head("«comment»<br>note1", "Text of the comment."), NOTE_HEAD, 160, 60, kind="comment",
@@ -549,9 +552,9 @@ def behaviour() -> Palette:
         simple("decide", "", DIAMOND, 30, 30, kind="decide", metaclass="DecisionNode"),
         simple("merge", "", DIAMOND, 30, 30, kind="merge", metaclass="MergeNode"),
         box("accept action", "accept action", "receive", usage=True, kind="accept", metaclass="AcceptActionUsage",
-            w=160, h=70, compartments=[("", ["accept sig : Signal"])], icon=ACCEPT_ICON),
+            w=160, h=70, compartments=[("", ["sig : Signal"])], icon=ACCEPT_ICON),
         box("send action", "send action", "notify", usage=True, kind="send", metaclass="SendActionUsage",
-            w=160, h=70, compartments=[("", ["send sig to target"])], icon=SEND_ICON),
+            w=160, h=70, compartments=[("", ["sig to target"])], icon=SEND_ICON),
         box("state def", "state def", "VehicleStates", usage=False, kind="state_def", metaclass="StateDefinition",
             container=True),
         box("state", "state", "operating", usage=True, kind="state", metaclass="StateUsage", container=True),
@@ -565,25 +568,26 @@ def behaviour() -> Palette:
         line("transition", "trigger [guard] / effect", OPEN, kind="transition", metaclass="TransitionUsage"),
         box("action (reference)", "ref action", "providePower", usage=True, ref=True, kind="action",
             metaclass="ActionUsage", container=True),
-        port_entry("parameter · left border · in", "left", "in", "in fuel : Fuel", kind="parameter", metaclass="ReferenceUsage"),
-        port_entry("parameter · right border · out", "right", "out", "out torque : Torque", kind="parameter",
+        port_entry("parameter · left border · in", "left", "in", "fuel : Fuel", kind="parameter", metaclass="ReferenceUsage"),
+        port_entry("parameter · right border · out", "right", "out", "torque : Torque", kind="parameter",
                    metaclass="ReferenceUsage"),
-        port_entry("parameter · top border · in", "top", "in", "in cmd : Command", kind="parameter", metaclass="ReferenceUsage"),
-        port_entry("parameter · bottom border · out", "bottom", "out", "out status : Status", kind="parameter",
+        port_entry("parameter · top border · in", "top", "in", "cmd : Command", kind="parameter", metaclass="ReferenceUsage"),
+        port_entry("parameter · bottom border · out", "bottom", "out", "status : Status", kind="parameter",
                    metaclass="ReferenceUsage"),
-        port_entry("parameter · left border · inout", "left", "inout", "inout x : X", kind="parameter", metaclass="ReferenceUsage"),
+        port_entry("parameter · left border · inout", "left", "inout", "x : X", kind="parameter", metaclass="ReferenceUsage"),
         action_with_params(),
         box("assign action", "assign", "", usage=True, kind="assign", metaclass="AssignmentActionUsage", w=160, h=64,
             compartments=[("", ["count := count + 1"])]),
         box("if action", "if", "", usage=True, kind="if_action", metaclass="IfActionUsage", w=170, h=150,
-            compartments=[("if condition", ["fuel &gt; 0"]), ("then body", ["drive"]), ("else body", ["refuel"])]),
+            compartments=[("if condition", ["fuel &gt; 0"]), ("then body", ["{ action drive; }"]), ("else body", ["{ action refuel; }"])]),
         box("while loop", "loop", "", usage=True, kind="while_loop", metaclass="WhileLoopActionUsage", w=170, h=150,
-            compartments=[("while condition", ["not done"]), ("loop body", ["step"]), ("until condition", ["timeOut"])]),
+            compartments=[("while condition", ["not done"]), ("loop body", ["{ action step; }"]), ("until condition", ["timeOut"])]),
         box("for loop", "loop", "", usage=True, kind="for_loop", metaclass="ForLoopActionUsage", w=170, h=110,
-            compartments=[("for iterator", ["i in 1..10"]), ("loop body", ["step"])]),
+            compartments=[("for iterator", ["i in 1..10"]), ("loop body", ["{ action step; }"])]),
         simple("swimlane", "driver", SWIMLANE, 140, 260, kind="swimlane", metaclass=None),
         box("calc def", "calc def", "Power", usage=False, kind="calc_def", metaclass="CalculationDefinition",
-            w=160, h=80, compartments=[("", ["return : PowerValue"])]),
+            w=170, h=130, compartments=[("parameters", ["in torque : TorqueValue", "in speed : SpeedValue"]),
+                                        ("result", ["torque * speed"])]),
         box("calc", "calc", "power : Power", usage=True, kind="calc", metaclass="CalculationUsage"),
         box("state (reference)", "ref state", "operating", usage=True, ref=True, kind="state", metaclass="StateUsage",
             container=True),
@@ -609,8 +613,9 @@ def requirements() -> Palette:
         box("requirement def", "requirement def", "MassRequirement", usage=False, kind="requirement_def",
             metaclass="RequirementDefinition"),
         box("requirement def with doc", "requirement def", "MassRequirement", usage=False, kind="requirement_def",
-            metaclass="RequirementDefinition", w=180, h=110,
-            compartments=[doc, ("require constraints", ["massActual &lt;= massLimit"])]),
+            metaclass="RequirementDefinition", w=230, h=150,
+            compartments=[doc, ("attributes", ["massActual : MassValue"]),
+                          ("require constraints", ["constraint { massActual &lt; 2000 [kg] }"])]),
         box("requirement", "requirement", "vehicleMass : MassRequirement", usage=True, kind="requirement",
             metaclass="RequirementUsage", w=180, h=80, compartments=[doc]),
         box("constraint def", "constraint def", "MassLimit", usage=False, kind="constraint_def", metaclass="ConstraintDefinition"),
@@ -648,7 +653,8 @@ def requirements() -> Palette:
         box("verify requirement", "verify requirement", "vehicleMass", usage=True, kind="verify_requirement",
             metaclass="RequirementUsage"),
         box("analysis def", "analysis def", "FuelEconomy", usage=False, kind="analysis_def",
-            metaclass="AnalysisCaseDefinition", w=160, h=80, compartments=[("objective", ["minimise consumption"])]),
+            metaclass="AnalysisCaseDefinition", w=200, h=110,
+            compartments=[("objective", ["lowConsumption {", "&nbsp;&nbsp;doc /* Minimise fuel use. */", "}"])]),
         box("analysis", "analysis", "fuelEconomy : FuelEconomy", usage=True, kind="analysis", metaclass="AnalysisCaseUsage"),
         box("include use case (as a box)", "include use case", "refuel", usage=True, kind="include",
             metaclass="IncludeUseCaseUsage"),
@@ -679,9 +685,9 @@ def relationships() -> Palette:
              kind="reference", metaclass="FeatureMembership"),
         line("owned membership (namespace → member)", "", "startArrow=sysMLPackCont;startSize=12;endArrow=none",
              kind="membership", metaclass="OwningMembership"),
-        line("import", "«import»", OPEN, kind="import", metaclass="NamespaceImport", dashed="8 6"),
+        line("import", "«import»", OPEN, kind="import", metaclass="MembershipImport", dashed="8 6"),
         line("dependency", "", OPEN, kind="dependency", metaclass="Dependency", dashed=DASH),
-        line("connection", "connection", NO_HEADS, kind="connect", metaclass="ConnectionUsage"),
+        line("connection", "", NO_HEADS, kind="connect", metaclass="ConnectionUsage"),
         line("interface", "«interface»", NO_HEADS, kind="interface", metaclass="InterfaceUsage"),
         line("binding", "=", NO_HEADS, kind="binding", metaclass="BindingConnectorAsUsage"),
         line("flow", "«flow»<br>fuel", FILLED, kind="flow", metaclass="FlowUsage"),
@@ -692,14 +698,14 @@ def relationships() -> Palette:
         line("unowned membership (namespace → member)", "", "startArrow=oval;startFill=0;startSize=10;endArrow=none",
              kind="membership", metaclass="Membership"),
         line("import all members (::*)", "«import»*", OPEN, kind="import", metaclass="NamespaceImport", dashed="8 6"),
-        line("import recursively (::**)", "«import»**", OPEN, kind="import", metaclass="NamespaceImport", dashed="8 6"),
+        line("import recursively (::**)", "«import»**", OPEN, kind="import", metaclass="MembershipImport", dashed="8 6"),
         simple("n-ary dependency dot", "", css(BLACK_DOT, DOT_LABEL_ABOVE), 8, 8, kind="dependency", metaclass="Dependency"),
         line("n-ary dependency · client link", "", NO_HEADS, kind="dependency_client", metaclass="Dependency", dashed=DASH),
         line("n-ary dependency · supplier link", "", OPEN, kind="dependency_supplier", metaclass="Dependency", dashed=DASH),
         line("connection def (as a line)", "FuelLine", NO_HEADS, kind="connection_def", metaclass="ConnectionDefinition",
-             end_texts=(("supplier", "1"), ("consumer", "1..*"))),
+             end_texts=(("supplier", "[1]"), ("consumer", "[1..*]"))),
         line("connection def (as a line, directed)", "FuelLine", OPEN, kind="connection_def",
-             metaclass="ConnectionDefinition", end_texts=(("supplier", "1"), ("consumer", "1..*"))),
+             metaclass="ConnectionDefinition", end_texts=(("supplier", "[1]"), ("consumer", "[1..*]"))),
     ]
     return p
 
@@ -727,7 +733,7 @@ def occurrences() -> Palette:
         simple("event on a lifeline", "ignition", css(EVENT_X, f"fillColor=none;strokeColor={INK}", f"fontColor={INK};fontSize=10;html=1",
                "labelPosition=right;align=left;verticalLabelPosition=middle;verticalAlign=middle;spacingLeft=4"), 12, 10,
                kind="event_occurrence", metaclass="EventOccurrenceUsage"),
-        line("message", "«message»<br>ignite", OPEN, kind="message", metaclass="FlowUsage"),
+        line("message", "«message»<br>ignite", MESSAGE, kind="message", metaclass="FlowUsage"),
         line("event (occurrence → event)", "«event»", OPEN, kind="event", metaclass="EventOccurrenceUsage"),
         line("succession (sequence)", "«succession»", OPEN, kind="succession", metaclass="SuccessionAsUsage", dashed=DASH),
         simple("message on a connection", "«message» ignite", css(_on_line_marker("open"), ON_LINE), 40, 10,
@@ -741,12 +747,12 @@ def views() -> Palette:
     p.entries += [
         simple("view frame", "«view» ViewName", FRAME, 210, 140, kind="view", metaclass="ViewUsage"),
         Entry("view frame with info compartments", [
-            vertex("2", "«view» ViewName", FRAME, 0, 0, 260, 160, kind="view", metaclass="ViewUsage"),
-            vertex("3", "rendering: asTreeDiagram", css("rounded=1;arcSize=20", TEXT, "fontSize=9;align=left;spacingLeft=4",
-                   f"fillColor={PAPER}", LINE), 130, 136, 130, 24, parent="2"),
-            vertex("4", "author: J. Doe", css("rounded=1;arcSize=20", TEXT, "fontSize=9;align=left;spacingLeft=4",
-                   f"fillColor={PAPER}", LINE), 0, 136, 100, 24, parent="2"),
-        ], 260, 160),
+            vertex("2", "«view» ViewName", FRAME, 0, 0, 290, 160, kind="view", metaclass="ViewUsage"),
+            vertex("3", "filter @Safety;", css("rounded=1;arcSize=20", TEXT, "fontSize=9;align=left;spacingLeft=4",
+                   f"fillColor={PAPER}", LINE), 160, 136, 130, 24, parent="2"),
+            vertex("4", "expose VehicleModel::**;", css("rounded=1;arcSize=20", TEXT, "fontSize=9;align=left;spacingLeft=4",
+                   f"fillColor={PAPER}", LINE), 0, 136, 140, 24, parent="2"),
+        ], 290, 160),
         box("view def", "view def", "StructureView", usage=False, kind="view_def", metaclass="ViewDefinition"),
         box("view", "view", "vehicleStructure : StructureView", usage=True, kind="view", metaclass="ViewUsage"),
         box("viewpoint def", "viewpoint def", "SafetyViewpoint", usage=False, kind="viewpoint_def",
@@ -754,7 +760,7 @@ def views() -> Palette:
         box("viewpoint", "viewpoint", "safety : SafetyViewpoint", usage=True, kind="viewpoint", metaclass="ViewpointUsage"),
         line("expose", "«expose»", OPEN, kind="expose", metaclass="MembershipExpose", dashed=DASH),
         line("expose all members (::*)", "«expose»*", OPEN, kind="expose", metaclass="NamespaceExpose", dashed=DASH),
-        line("expose recursively (::**)", "«expose»**", OPEN, kind="expose", metaclass="NamespaceExpose", dashed=DASH),
+        line("expose recursively (::**)", "«expose»**", OPEN, kind="expose", metaclass="MembershipExpose", dashed=DASH),
         box("metadata def", "metadata def", "Safety", usage=False, kind="metadata_def", metaclass="MetadataDefinition",
             w=160, h=80, compartments=[("attributes", ["isMandatory : Boolean"])]),
         simple("metadata (on an element)", note_head("«metadata»", "Safety<br>isMandatory = true"), NOTE_HEAD, 160, 60, kind="metadata",
@@ -802,9 +808,16 @@ def t_decomposition() -> Entry:
     return Entry("template · part decomposition", cells, 510, 180)
 
 
+def flow_on_connection(cid: str, label: str, src: str, tgt: str, *, parent: str = "1") -> list[str]:
+    """flow-on-connection: a plain line port to port, the flow's ▶ and label riding in its middle (draw it left to right)."""
+    return [link(cid, "", NO_HEADS, src, tgt, kind="connect", metaclass="ConnectionUsage", parent=parent),
+            vertex(f"{cid}m", label, css(_on_line_marker("filled"), ON_LINE), 0, 0, 40, 10, parent=cid, relative=True,
+                   offset=(-20, -5), kind="flow", metaclass="FlowUsage")]
+
+
 def t_interconnection() -> Entry:
     cells = [
-        node("2", "part", "vehicle : Vehicle", 7, 0, 560, 190, kind="part", metaclass="PartUsage", container=True),
+        node("2", "part", "vehicle : Vehicle", 7, 0, 640, 190, kind="part", metaclass="PartUsage", container=True),
         vertex("3", "fuelIn", port_style("left", "in"), 0, 0.5, 14, 14, parent="2", relative=True, offset=(-7, -7),
                kind="port", metaclass="PortUsage"),
         node("4", "part", "engine : Engine", 60, 60, 150, 70, kind="part", metaclass="PartUsage", parent="2", container=True),
@@ -812,18 +825,19 @@ def t_interconnection() -> Entry:
                kind="port", metaclass="PortUsage"),
         vertex("6", "torqueOut", port_style("right", "out"), 1, 0.5, 14, 14, parent="4", relative=True, offset=(-7, -7),
                kind="port", metaclass="PortUsage"),
-        node("7", "part", "transmission : Transmission", 370, 60, 160, 70, kind="part", metaclass="PartUsage", parent="2",
+        node("7", "part", "transmission : Transmission", 440, 60, 170, 70, kind="part", metaclass="PartUsage", parent="2",
              container=True),
         vertex("8", "torqueIn", port_style("left", "in"), 0, 0.5, 14, 14, parent="7", relative=True, offset=(-7, -7),
                kind="port", metaclass="PortUsage"),
         link("9", "", NO_HEADS, "3", "5", kind="connect", metaclass="ConnectionUsage", parent="2"),
-        link("10", "«flow»<br>torque", FILLED, "6", "8", kind="flow", metaclass="FlowUsage", parent="2"),
+        *flow_on_connection("10", "«flow» torque", "6", "8", parent="2"),
     ]
-    return Entry("template · interconnection (parts, ports, flow)", cells, 567, 190)
+    return Entry("template · interconnection (parts, ports, flow)", cells, 647, 190)
 
 
 def t_action_flow() -> Entry:
     dash = dict(kind="succession", metaclass="SuccessionAsUsage", dashed=DASH)
+    branch = dict(dash, metaclass="TransitionUsage")  # a guarded or else branch out of a decision
     cells = [
         vertex("2", "", START, 0, 60, 20, 20, kind="start", metaclass="ActionUsage"),
         node("3", "action", "generateTorque", 60, 45, 140, 50, kind="action", metaclass="ActionUsage"),
@@ -834,8 +848,8 @@ def t_action_flow() -> Entry:
         vertex("8", "", DONE, 570, 59, 22, 22, kind="done", metaclass="ActionUsage"),
         link("10", "", OPEN, "2", "3", **dash),
         link("11", "", OPEN, "3", "4", **dash),
-        link("12", "[highLoad]", OPEN, "4", "5", **dash, at=f"{EXIT_TOP};{ENTRY_LEFT}"),
-        link("13", "[else]", OPEN, "4", "6", **dash, at=f"{EXIT_BOTTOM};{ENTRY_LEFT}"),
+        link("12", "[highLoad]", OPEN, "4", "5", **branch, at=f"{EXIT_TOP};{ENTRY_LEFT}"),
+        link("13", "else", OPEN, "4", "6", **branch, at=f"{EXIT_BOTTOM};{ENTRY_LEFT}"),
         link("14", "", OPEN, "5", "7", **dash, at=f"{EXIT_RIGHT};{ENTRY_TOP}"),
         link("15", "", OPEN, "6", "7", **dash, at=f"{EXIT_RIGHT};{ENTRY_BOTTOM}"),
         link("16", "", OPEN, "7", "8", **dash),
@@ -848,10 +862,10 @@ def t_state_machine() -> Entry:
     cells = [
         node("2", "state def", "VehicleStates", 0, 0, 480, 200, usage=False, kind="state_def", metaclass="StateDefinition",
              container=True),
-        vertex("3", "", START, 25, 105, 20, 20, parent="2", kind="start", metaclass="ActionUsage"),
-        node("4", "state", "off", 90, 80, 120, 70, kind="state", metaclass="StateUsage", parent="2"),
-        node("5", "state", "on", 330, 80, 120, 70, kind="state", metaclass="StateUsage", parent="2",
-             compartments=[("", ["entry startEngine;"])]),
+        vertex("3", "", START, 25, 100, 20, 20, parent="2", kind="start", metaclass="ActionUsage"),
+        node("4", "state", "off", 90, 70, 120, 80, kind="state", metaclass="StateUsage", parent="2"),
+        node("5", "state", "on", 330, 70, 120, 80, kind="state", metaclass="StateUsage", parent="2",
+             compartments=[("state actions", ["entry startEngine;"])]),
         link("6", "", OPEN, "3", "4", kind="succession", metaclass="SuccessionAsUsage", parent="2"),
         link("7", "ignite [fuel &gt; 0]", OPEN, "4", "5", **trans,
              at="exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;verticalAlign=bottom"),
@@ -896,9 +910,9 @@ def t_sequence() -> Entry:
     cells = [
         vertex("2", keyword_label("part", "driver : Person"), LIFELINE, 0, 0, 150, 260, kind="part", metaclass="PartUsage"),
         vertex("3", keyword_label("part", "vehicle : Vehicle"), LIFELINE, 260, 0, 150, 260, kind="part", metaclass="PartUsage"),
-        link("4", "«message»<br>ignite", OPEN, "2", "3", kind="message", metaclass="FlowUsage", at=at(0.38)),
-        link("5", "«message»<br>ready", OPEN, "3", "2", kind="message", metaclass="FlowUsage", at=at(0.62)),
-        link("6", "«message»<br>drive", OPEN, "2", "3", kind="message", metaclass="FlowUsage", at=at(0.84)),
+        link("4", "«message»<br>ignite", MESSAGE, "2", "3", kind="message", metaclass="FlowUsage", at=at(0.38)),
+        link("5", "«message»<br>ready", MESSAGE, "3", "2", kind="message", metaclass="FlowUsage", at=at(0.62)),
+        link("6", "«message»<br>drive", MESSAGE, "2", "3", kind="message", metaclass="FlowUsage", at=at(0.84)),
     ]
     return Entry("template · sequence (messages between lifelines)", cells, 410, 260)
 
@@ -911,7 +925,7 @@ def t_packages() -> Entry:
         vertex("5", "Behaviour", PACKAGE_TAB, 320, 50, 190, 150, parent="2", kind="package", metaclass="Package"),
         node("6", "action def", "ProvidePower", 20, 60, 150, 50, usage=False, kind="action_def", metaclass="ActionDefinition",
              parent="5"),
-        link("7", "«import»", OPEN, "5", "3", kind="import", metaclass="NamespaceImport", dashed="8 6", parent="2"),
+        link("7", "«import»", OPEN, "5", "3", kind="import", metaclass="MembershipImport", dashed="8 6", parent="2"),
     ]
     return Entry("template · packages with import", cells, 540, 230)
 

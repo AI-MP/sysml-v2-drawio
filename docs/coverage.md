@@ -78,7 +78,7 @@ Every shape of the library, the OMG pictures it follows, the sub-clause of SysML
 | send action | `send` | SendActionUsage | send-action-node | 8.2.3.17 | = |
 | state def | `state_def` | StateDefinition | state-def | 8.2.3.18 | = |
 | state | `state` | StateUsage | state | 8.2.3.18 | = |
-| state with actions | `state` | StateUsage | state state-actions-compartment state-entry-action state-do-action state-exit-action | 8.2.3.18 | = |
+| state with actions | `state` | StateUsage | state state-actions-compartment | 8.2.3.18 | = |
 | exhibit state | `exhibit_state` | ExhibitStateUsage | exhibit-state-usage | 8.2.3.18 | = |
 | succession | `succession` | SuccessionAsUsage | aflow-succession | 8.2.3.17 | = |
 | succession with guard | `succession` | TransitionUsage | aflow-succession | 8.2.3.17 | = |
@@ -97,7 +97,7 @@ Every shape of the library, the OMG pictures it follows, the sub-clause of SysML
 | while loop | `while_loop` | WhileLoopActionUsage | while-loop-action-node while-condition loop-body until-condition | 8.2.3.17 | = |
 | for loop | `for_loop` | ForLoopActionUsage | for-loop-action-node iteration loop-body | 8.2.3.17 | = |
 | swimlane | `swimlane` |  | swimlane | 8.2.3.17 | = |
-| calc def | `calc_def` | CalculationDefinition | calc-def | 8.2.3.19 | = |
+| calc def | `calc_def` | CalculationDefinition | calc-def parameters-compartment result-compartment | 8.2.3.17 8.2.3.19 | = |
 | calc | `calc` | CalculationUsage | calc | 8.2.3.19 | = |
 | state (reference) | `state` | StateUsage | state-ref | 8.2.3.18 | = |
 | entry (where the state machine starts) | `entry` | ActionUsage | entry-action-1 | 8.2.3.18 | = |
@@ -116,7 +116,7 @@ Every shape of the library, the OMG pictures it follows, the sub-clause of SysML
 | Shape | kind | metaclass | OMG pictures | Sub-clause | Fidelity |
 |---|---|---|---|---|---|
 | requirement def | `requirement_def` | RequirementDefinition | requirement-def | 8.2.3.21 | = |
-| requirement def with doc | `requirement_def` | RequirementDefinition | requirement-def documentation-compartment require-constraints-compartment | 8.2.3.4 8.2.3.21 | = |
+| requirement def with doc | `requirement_def` | RequirementDefinition | requirement-def documentation-compartment attributes-compartment require-constraints-compartment | 8.2.3.4 8.2.3.7 8.2.3.21 | = |
 | requirement | `requirement` | RequirementUsage | requirement documentation-compartment | 8.2.3.4 8.2.3.21 | = |
 | constraint def | `constraint_def` | ConstraintDefinition | constraint-def | 8.2.3.20 | = |
 | constraint | `constraint` | ConstraintUsage | constraint | 8.2.3.20 | = |
@@ -163,7 +163,7 @@ Every shape of the library, the OMG pictures it follows, the sub-clause of SysML
 | composite membership (owner → part) | `composition` | FeatureMembership | composite-feature-membership | 8.2.3.6 | = |
 | reference membership (owner → ref) | `reference` | FeatureMembership | noncomposite-feature-membership | 8.2.3.6 | = |
 | owned membership (namespace → member) | `membership` | OwningMembership | owned-membership | 8.2.3.5 | = |
-| import | `import` | NamespaceImport | import | 8.2.3.5 | = |
+| import | `import` | MembershipImport | import | 8.2.3.5 | = |
 | dependency | `dependency` | Dependency | binary-dependency | 8.2.3.3 | = |
 | connection | `connect` | ConnectionUsage | connection-graphical-1 | 8.2.3.13 | = |
 | interface | `interface` | InterfaceUsage | interface-connection | 8.2.3.14 | = |
@@ -175,7 +175,7 @@ Every shape of the library, the OMG pictures it follows, the sub-clause of SysML
 | annotation (comment link) | `annotation` | Annotation | annotation-link | 8.2.3.4 | = |
 | unowned membership (namespace → member) | `membership` | Membership | unowned-membership | 8.2.3.5 | = |
 | import all members (::*) | `import` | NamespaceImport | top-level-import | 8.2.3.5 | = |
-| import recursively (::**) | `import` | NamespaceImport | recursive-import | 8.2.3.5 | = |
+| import recursively (::**) | `import` | MembershipImport | recursive-import | 8.2.3.5 | = |
 | n-ary dependency dot | `dependency` | Dependency | n-ary-association-dot | 8.2.3.3 | = |
 | n-ary dependency · client link | `dependency_client` | Dependency | n-ary-dependency-client-link | 8.2.3.3 | = |
 | n-ary dependency · supplier link | `dependency_supplier` | Dependency | n-ary-dependency-supplier-link | 8.2.3.3 | = |
@@ -214,7 +214,7 @@ Every shape of the library, the OMG pictures it follows, the sub-clause of SysML
 | viewpoint | `viewpoint` | ViewpointUsage | viewpoint | 8.2.3.26 | = |
 | expose | `expose` | MembershipExpose | expose-r | 8.2.3.26 | = |
 | expose all members (::*) | `expose` | NamespaceExpose | toplevel-expose-r | 8.2.3.26 | = |
-| expose recursively (::**) | `expose` | NamespaceExpose | recursive-expose-r | 8.2.3.26 | = |
+| expose recursively (::**) | `expose` | MembershipExpose | recursive-expose-r | 8.2.3.26 | = |
 | metadata def | `metadata_def` | MetadataDefinition | metadata-def | 8.2.3.27 | = |
 | metadata (on an element) | `metadata` | MetadataUsage | metadata-feature-annotation-node | 8.2.3.27 | = |
 | def with a user keyword (#) | `extended_def` | Definition | extended-def | 8.2.3.6 | = |
@@ -226,9 +226,9 @@ Every shape of the library, the OMG pictures it follows, the sub-clause of SysML
 | Shape | kind | metaclass | OMG pictures | Sub-clause | Fidelity |
 |---|---|---|---|---|---|
 | template · part decomposition | `part_def` | PartDefinition | part-def part composite-feature-membership | 8.2.3.6 8.2.3.11 | C |
-| template · interconnection (parts, ports, flow) | `part` | PartUsage | part port-l-1 port-r-1 pdh-2 connection-graphical-1 flow | 8.2.3.11 8.2.3.12 8.2.3.13 8.2.3.16 | C |
-| template · action flow | `start` | ActionUsage | start-node action decision-node merge-node done-node aflow-succession | 8.2.3.17 | C |
-| template · state machine | `state_def` | StateDefinition | state-def state start-node st-succession-1 transition-1 state-entry-action | 8.2.3.17 8.2.3.18 | C |
+| template · interconnection (parts, ports, flow) | `part` | PartUsage | part port-l-1 port-r-1 pdh-2 connection-graphical-1 flow-on-connection flow-node-r | 8.2.3.11 8.2.3.12 8.2.3.13 8.2.3.16 | C |
+| template · action flow | `start` | ActionUsage | start-node action decision-node merge-node done-node aflow-succession else-branch | 8.2.3.17 | C |
+| template · state machine | `state_def` | StateDefinition | state-def state start-node st-succession-1 transition-1 state-actions-compartment | 8.2.3.17 8.2.3.18 | C |
 | template · requirement with satisfy and verify | `requirement` | RequirementUsage | requirement documentation-compartment part verification satisfy-edge verify-relationship | 8.2.3.4 8.2.3.11 8.2.3.21 8.2.3.24 | C |
 | template · use cases | `actor` | PartUsage | actor-1 use-case subject distinguished-parameter-link include-use-case-relationship | 8.2.3.21 8.2.3.25 | C |
 | template · sequence (messages between lifelines) | `part` | PartUsage | sq-part lifeline message | 8.2.3.9 8.2.3.16 | C |
