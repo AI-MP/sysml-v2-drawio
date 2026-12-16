@@ -1,0 +1,198 @@
+﻿palette,shape,kind,metaclass,omg_pictures,clauses,productions,note
+Structure,package (name in tab),package,Package,package-with-name-in-tab,8.2.3.5,package-with-name-in-tab,=
+Structure,package (name inside),package,Package,package-with-name-inside,8.2.3.5,package-with-name-inside,=
+Structure,part def,part_def,PartDefinition,part-def,8.2.3.11,part-def,=
+Structure,part def with compartments,part_def,PartDefinition,part-def attributes-compartment parts-compartment ports-compartment,8.2.3.7 8.2.3.11 8.2.3.12,part-def attributes-compartment parts-compartment ports-compartment,=
+Structure,part,part,PartUsage,part,8.2.3.11,part,=
+Structure,part with compartments,part,PartUsage,part attributes-compartment parts-compartment,8.2.3.7 8.2.3.11,part attributes-compartment parts-compartment,=
+Structure,part (reference),part,PartUsage,part-ref,8.2.3.11,part-ref,=
+Structure,attribute def,attribute_def,AttributeDefinition,attribute-def,8.2.3.7,attribute-def,=
+Structure,attribute,attribute,AttributeUsage,attribute,8.2.3.7,attribute,=
+Structure,port def,port_def,PortDefinition,port-def directed-features-compartment,8.2.3.11 8.2.3.12,port-def directed-features-compartment,=
+Structure,port (no direction),port,PortUsage,port-l-1,8.2.3.12,port-l,=
+Structure,port · left border · in,port,PortUsage,port-l-1 pdh-2,8.2.3.12,port-l pdh,I1
+Structure,port · left border · out,port,PortUsage,port-l-1 pdh-3,8.2.3.12,port-l pdh,I1
+Structure,port · left border · inout,port,PortUsage,port-l-1 pdh-1,8.2.3.12,port-l pdh,=
+Structure,port · right border · in,port,PortUsage,port-r-1 pdh-3,8.2.3.12,port-r pdh,I1
+Structure,port · right border · out,port,PortUsage,port-r-1 pdh-2,8.2.3.12,port-r pdh,I1
+Structure,port · right border · inout,port,PortUsage,port-r-1 pdh-1,8.2.3.12,port-r pdh,=
+Structure,port · top border · in,port,PortUsage,port-t-1 pdv-3,8.2.3.12,port-t pdv,I1
+Structure,port · top border · out,port,PortUsage,port-t-1 pdv-2,8.2.3.12,port-t pdv,I1
+Structure,port · top border · inout,port,PortUsage,port-t-1 pdv-1,8.2.3.12,port-t pdv,=
+Structure,port · bottom border · in,port,PortUsage,port-b-1 pdv-2,8.2.3.12,port-b pdv,I1
+Structure,port · bottom border · out,port,PortUsage,port-b-1 pdv-3,8.2.3.12,port-b pdv,I1
+Structure,port · bottom border · inout,port,PortUsage,port-b-1 pdv-1,8.2.3.12,port-b pdv,=
+Structure,"port (reference, on a nested part) · dotted",port,PortUsage,port-l-2 pdh-2,8.2.3.12,port-l pdh,I1
+Structure,port (reference) · right border · dotted,port,PortUsage,port-r-2 pdh-2,8.2.3.12,port-r pdh,I1
+Structure,port (reference) · top border · dotted,port,PortUsage,port-t-2 pdv-3,8.2.3.12,port-t pdv,I1
+Structure,port (reference) · bottom border · dotted,port,PortUsage,port-b-2 pdv-3,8.2.3.12,port-b pdv,I1
+Structure,"port, conjugated (~)",port,PortUsage,port-l-1 pdh-2,8.2.3.12,port-l pdh,I2
+Structure,"port (large, name inside)",port,PortUsage,port-l-3,8.2.3.12,port-l,=
+Structure,part with ports (example),part,PartUsage,part port-l-1 port-r-1 pdh-2,8.2.3.11 8.2.3.12,part port-l port-r pdh,C
+Structure,item def,item_def,ItemDefinition,item-def,8.2.3.10,item-def,=
+Structure,item,item,ItemUsage,item,8.2.3.10,item,=
+Structure,interface def,interface_def,InterfaceDefinition,interface-def ends-compartment,8.2.3.14,interface-def ends-compartment,=
+Structure,connection def,connection_def,ConnectionDefinition,connection-def,8.2.3.13,connection-def,=
+Structure,enum def,enum_def,EnumerationDefinition,enumeration-def enums-compartment,8.2.3.8,enumeration-def enums-compartment,=
+Structure,comment,comment,Comment,comment-without-keyword,8.2.3.4,comment-without-keyword,=
+Structure,documentation,doc,Documentation,documentation-node,8.2.3.4,documentation-node,=
+Structure,comment with keyword,comment,Comment,comment-with-keyword,8.2.3.4,comment-with-keyword,=
+Structure,package (imported),package,Package,imported-package-with-name-in-tab,8.2.3.5,imported-package-with-name-in-tab,=
+Structure,"package (imported, name inside)",package,Package,imported-package-with-name-inside,8.2.3.5,imported-package-with-name-inside,=
+Structure,variation part def,part_def,PartDefinition,part-def variants-compartment,8.2.3.6 8.2.3.11,part-def variants-compartment,I4
+Structure,attribute (reference),attribute,AttributeUsage,attribute-ref,8.2.3 (images only),,I3
+Structure,port (as a box),port,PortUsage,port-usage,8.2.3.12,port-usage,=
+Structure,item (reference),item,ItemUsage,item-ref,8.2.3.10,item-ref,=
+Structure,interface (as a box),interface,InterfaceUsage,interface,8.2.3.14,interface,=
+Structure,connection (as a box),connection,ConnectionUsage,connection,8.2.3.13,connection,=
+Structure,n-ary connection dot,connection,ConnectionUsage,n-ary-connection-dot,8.2.3.13,n-ary-connection-dot,=
+Structure,proxy (feature on a border),proxy,Feature,proxy-v-1 proxy-h-1,8.2.3.12,proxy-v proxy-h,=
+Structure,enum (usage),enum,EnumerationUsage,enumeration,8.2.3.8,enumeration,=
+Structure,flow def,flow_def,FlowDefinition,flow-def,8.2.3.16,flow-def,=
+Structure,flow (as a box),flow,FlowUsage,flow-node,8.2.3.16,flow-node,=
+Structure,allocation def,allocation_def,AllocationDefinition,allocation-def,8.2.3.15,allocation-def,=
+Structure,allocation (as a box),allocation,AllocationUsage,allocation,8.2.3.15,allocation,=
+Behaviour,action def,action_def,ActionDefinition,action-def,8.2.3.17,action-def,=
+Behaviour,action,action,ActionUsage,action,8.2.3.17,action,=
+Behaviour,perform action,perform_action,PerformActionUsage,perform-action-usage,8.2.3.17,perform-action-usage,=
+Behaviour,start,start,ActionUsage,start-node,8.2.3.17,start-node,=
+Behaviour,done,done,ActionUsage,done-node,8.2.3.17,done-node,=
+Behaviour,terminate,terminate,TerminateActionUsage,terminate-node,8.2.3.17,terminate-node,=
+Behaviour,fork,fork,ForkNode,fork-node,8.2.3.17,fork-node,=
+Behaviour,join,join,JoinNode,join-node,8.2.3.17,join-node,=
+Behaviour,decide,decide,DecisionNode,decision-node,8.2.3.17,decision-node,=
+Behaviour,merge,merge,MergeNode,merge-node,8.2.3.17,merge-node,=
+Behaviour,accept action,accept,AcceptActionUsage,accept-action-node,8.2.3.17,accept-action-node,=
+Behaviour,send action,send,SendActionUsage,send-action-node,8.2.3.17,send-action-node,=
+Behaviour,state def,state_def,StateDefinition,state-def,8.2.3.18,state-def,=
+Behaviour,state,state,StateUsage,state,8.2.3.18,state,=
+Behaviour,state with actions,state,StateUsage,state state-actions-compartment state-entry-action state-do-action state-exit-action,8.2.3.18,state state-actions-compartment state-entry-action state-do-action state-exit-action,=
+Behaviour,exhibit state,exhibit_state,ExhibitStateUsage,exhibit-state-usage,8.2.3.18,exhibit-state-usage,=
+Behaviour,succession,succession,SuccessionAsUsage,aflow-succession,8.2.3.17,aflow-succession,=
+Behaviour,succession with guard,succession,TransitionUsage,aflow-succession,8.2.3.17,aflow-succession,=
+Behaviour,flow,flow,FlowUsage,flow,8.2.3.16,flow,=
+Behaviour,succession flow,succession_flow,SuccessionFlowUsage,succession-flow,8.2.3.16,succession-flow,=
+Behaviour,transition,transition,TransitionUsage,transition-1,8.2.3.18,transition,=
+Behaviour,action (reference),action,ActionUsage,action-ref,8.2.3.17,action-ref,=
+Behaviour,parameter · left border · in,parameter,ReferenceUsage,param-l-1 pdh-2,8.2.3.12 8.2.3.17,param-l pdh,I1
+Behaviour,parameter · right border · out,parameter,ReferenceUsage,param-r-1 pdh-2,8.2.3.12 8.2.3.17,param-r pdh,I1
+Behaviour,parameter · top border · in,parameter,ReferenceUsage,param-t-1 pdv-3,8.2.3.12 8.2.3.17,param-t pdv,I1
+Behaviour,parameter · bottom border · out,parameter,ReferenceUsage,param-b-1 pdv-3,8.2.3.12 8.2.3.17,param-b pdv,I1
+Behaviour,parameter · left border · inout,parameter,ReferenceUsage,param-l-1 pdh-1,8.2.3.12 8.2.3.17,param-l pdh,=
+Behaviour,action with parameters (example),action,ActionUsage,action param-l-1 param-r-1 pdh-2,8.2.3.12 8.2.3.17,action param-l param-r pdh,C
+Behaviour,assign action,assign,AssignmentActionUsage,assign-action-node,8.2.3.17,assign-action-node,=
+Behaviour,if action,if_action,IfActionUsage,if-else-action-node if-condition then-body else-body,8.2.3.17,if-else-action-node if-condition then-body else-body,=
+Behaviour,while loop,while_loop,WhileLoopActionUsage,while-loop-action-node while-condition loop-body until-condition,8.2.3.17,while-loop-action-node while-condition loop-body until-condition,=
+Behaviour,for loop,for_loop,ForLoopActionUsage,for-loop-action-node iteration loop-body,8.2.3.17,for-loop-action-node iteration loop-body,=
+Behaviour,swimlane,swimlane,,swimlane,8.2.3.17,swimlane,=
+Behaviour,calc def,calc_def,CalculationDefinition,calc-def,8.2.3.19,calc-def,=
+Behaviour,calc,calc,CalculationUsage,calc,8.2.3.19,calc,=
+Behaviour,state (reference),state,StateUsage,state-ref,8.2.3.18,state-ref,=
+Behaviour,entry (where the state machine starts),entry,ActionUsage,entry-action-1,8.2.3.18,entry-action,=
+Behaviour,entry action,entry_action,ActionUsage,entry-action-2,8.2.3.18,entry-action,=
+Behaviour,do action,do_action,ActionUsage,do-action,8.2.3.18,do-action,=
+Behaviour,exit action,exit_action,ActionUsage,exit-action,8.2.3.18,exit-action,=
+Behaviour,transition from a decision,transition,TransitionUsage,transition-2,8.2.3.18,transition,=
+Behaviour,else branch,succession,TransitionUsage,else-branch,8.2.3.17,else-branch,=
+Behaviour,succession between states,succession,SuccessionAsUsage,st-succession-1,8.2.3.18,st-succession,=
+Behaviour,succession between states (dashed),succession,SuccessionAsUsage,st-succession-2,8.2.3.18,st-succession,=
+Behaviour,binding (action parameters),binding,BindingConnectorAsUsage,binding-connection,8.2.3.13,binding-connection,=
+Behaviour,flow on a connection,flow,FlowUsage,flow-on-connection flow-node-r,8.2.3.16,flow-on-connection flow-node-r,D5
+Requirements and use cases,requirement def,requirement_def,RequirementDefinition,requirement-def,8.2.3.21,requirement-def,=
+Requirements and use cases,requirement def with doc,requirement_def,RequirementDefinition,requirement-def documentation-compartment require-constraints-compartment,8.2.3.4 8.2.3.21,requirement-def documentation-compartment require-constraints-compartment,=
+Requirements and use cases,requirement,requirement,RequirementUsage,requirement documentation-compartment,8.2.3.4 8.2.3.21,requirement documentation-compartment,=
+Requirements and use cases,constraint def,constraint_def,ConstraintDefinition,constraint-def,8.2.3.20,constraint-def,=
+Requirements and use cases,constraint,constraint,ConstraintUsage,constraint,8.2.3.20,constraint,=
+Requirements and use cases,constraint (reference),constraint,ConstraintUsage,constraint-ref,8.2.3.20,constraint-ref,=
+Requirements and use cases,use case def,use_case_def,UseCaseDefinition,use-case-def,8.2.3.25,use-case-def,=
+Requirements and use cases,use case,use_case,UseCaseUsage,use-case,8.2.3.25,use-case,=
+Requirements and use cases,actor,actor,PartUsage,actor-1,8.2.3.21,actor,=
+Requirements and use cases,subject,subject,ReferenceUsage,subject,8.2.3.21,subject,=
+Requirements and use cases,verification def,verification_def,VerificationCaseDefinition,verification-def,8.2.3.24,verification-def,=
+Requirements and use cases,verification,verification,VerificationCaseUsage,verification,8.2.3.24,verification,=
+Requirements and use cases,satisfy,satisfy,SatisfyRequirementUsage,satisfy-edge,8.2.3.21,satisfy-edge,=
+Requirements and use cases,verify,verify,RequirementVerificationMembership,verify-relationship,8.2.3.24,verify-relationship,=
+Requirements and use cases,include use case,include,IncludeUseCaseUsage,include-use-case-relationship,8.2.3.25,include-use-case-relationship,=
+Requirements and use cases,actor or subject link,connect,,distinguished-parameter-link,8.2.3.21,distinguished-parameter-link,=
+Requirements and use cases,requirement (reference),requirement,RequirementUsage,requirement-ref,8.2.3.21,requirement-ref,=
+Requirements and use cases,satisfy requirement (as a box),satisfy,SatisfyRequirementUsage,satisfy-requirement-usage,8.2.3.21,satisfy-requirement-usage,=
+Requirements and use cases,concern def,concern_def,ConcernDefinition,concern-def,8.2.3.21,concern-def,=
+Requirements and use cases,concern,concern,ConcernUsage,concern,8.2.3.21,concern,=
+Requirements and use cases,stakeholder,stakeholder,PartUsage,stakeholder,8.2.3.21,stakeholder,=
+Requirements and use cases,frame concern,frame_concern,ConcernUsage,frame-concern-node,8.2.3.21,frame-concern-node,=
+Requirements and use cases,assume constraint,assume_constraint,ConstraintUsage,assume-constraint-node,8.2.3.20,assume-constraint-node,=
+Requirements and use cases,require constraint,require_constraint,ConstraintUsage,require-constraint-node,8.2.3.21,require-constraint-node,=
+Requirements and use cases,assert constraint,assert_constraint,AssertConstraintUsage,assert-constraint-node,8.2.3.20,assert-constraint-node,=
+Requirements and use cases,verify requirement,verify_requirement,RequirementUsage,verify-requirement-node,8.2.3.24,verify-requirement-node,=
+Requirements and use cases,analysis def,analysis_def,AnalysisCaseDefinition,analysis-def objective-compartment,8.2.3.22 8.2.3.23,analysis-def objective-compartment,=
+Requirements and use cases,analysis,analysis,AnalysisCaseUsage,analysis,8.2.3.23,analysis,=
+Requirements and use cases,include use case (as a box),include,IncludeUseCaseUsage,include-use-case-usage,8.2.3.25,include-use-case-usage,=
+Requirements and use cases,actor (as a box),actor,PartUsage,actor-2,8.2.3.21,actor,=
+Requirements and use cases,frame,frame,FramedConcernMembership,frame-relationship frame-edge,8.2.3.21,frame-relationship frame-edge,=
+Requirements and use cases,assume,assume,RequirementConstraintMembership,assume-edge,8.2.3.20,assume-edge,=
+Requirements and use cases,require,require,RequirementConstraintMembership,require-edge,8.2.3.21,require-edge,=
+Requirements and use cases,assert,assert,AssertConstraintUsage,assert-edge,8.2.3.20,assert-edge,=
+Requirements and use cases,concern–stakeholder link,stakeholder_link,StakeholderMembership,concern-stakeholder-link,8.2.3.21,concern-stakeholder-link,=
+Relationships,subclassification (specializes),specialization,Subclassification,subclassification,8.2.3.6,subclassification,=
+Relationships,defined by (feature typing) ≈,typing,FeatureTyping,definition,8.2.3.6,definition,D1
+Relationships,subsetting,subsetting,Subsetting,subsetting,8.2.3.6,subsetting,=
+Relationships,reference subsetting ≈,reference_subsetting,ReferenceSubsetting,reference-subsetting,8.2.3.6,reference-subsetting,D1
+Relationships,redefinition ≈,redefinition,Redefinition,redefinition,8.2.3.6,redefinition,D1
+Relationships,composite membership (owner → part),composition,FeatureMembership,composite-feature-membership,8.2.3.6,composite-feature-membership,=
+Relationships,reference membership (owner → ref),reference,FeatureMembership,noncomposite-feature-membership,8.2.3.6,noncomposite-feature-membership,=
+Relationships,owned membership (namespace → member),membership,OwningMembership,owned-membership,8.2.3.5,owned-membership,=
+Relationships,import,import,NamespaceImport,import,8.2.3.5,import,=
+Relationships,dependency,dependency,Dependency,binary-dependency,8.2.3.3,binary-dependency,=
+Relationships,connection,connect,ConnectionUsage,connection-graphical-1,8.2.3.13,connection-graphical,=
+Relationships,interface,interface,InterfaceUsage,interface-connection,8.2.3.14,interface-connection,=
+Relationships,binding,binding,BindingConnectorAsUsage,binding-connection,8.2.3.13,binding-connection,=
+Relationships,flow,flow,FlowUsage,flow,8.2.3.16,flow,=
+Relationships,allocate,allocate,AllocationUsage,allocate-relationship,8.2.3.15,allocate-relationship,=
+Relationships,perform,perform,PerformActionUsage,perform-edge,8.2.3.17,perform-edge,=
+Relationships,exhibit,exhibit,ExhibitStateUsage,exhibit-edge,8.2.3.18,exhibit-edge,=
+Relationships,annotation (comment link),annotation,Annotation,annotation-link,8.2.3.4,annotation-link,=
+Relationships,unowned membership (namespace → member),membership,Membership,unowned-membership,8.2.3.5,unowned-membership,=
+Relationships,import all members (::*),import,NamespaceImport,top-level-import,8.2.3.5,top-level-import,=
+Relationships,import recursively (::**),import,NamespaceImport,recursive-import,8.2.3.5,recursive-import,=
+Relationships,n-ary dependency dot,dependency,Dependency,n-ary-association-dot,8.2.3.3,n-ary-association-dot,=
+Relationships,n-ary dependency · client link,dependency_client,Dependency,n-ary-dependency-client-link,8.2.3.3,n-ary-dependency-client-link,=
+Relationships,n-ary dependency · supplier link,dependency_supplier,Dependency,n-ary-dependency-supplier-link,8.2.3.3,n-ary-dependency-supplier-link,=
+Relationships,connection def (as a line),connection_def,ConnectionDefinition,connection-def-graphical-1,8.2.3.13,connection-def-graphical,=
+Relationships,"connection def (as a line, directed)",connection_def,ConnectionDefinition,connection-def-graphical-2,8.2.3.13,connection-def-graphical,=
+Occurrences and interactions,occurrence def,occurrence_def,OccurrenceDefinition,occurrence-def,8.2.3.9,occurrence-def,=
+Occurrences and interactions,occurrence,occurrence,OccurrenceUsage,occurrence,8.2.3.9,occurrence,=
+Occurrences and interactions,occurrence (reference),occurrence,OccurrenceUsage,occurrence-ref,8.2.3.9,occurrence-ref,=
+Occurrences and interactions,individual def,individual_def,OccurrenceDefinition,occurrence-def,8.2.3.9,occurrence-def,I4
+Occurrences and interactions,snapshot,snapshot,OccurrenceUsage,snapshot,8.2.3.9,snapshot,=
+Occurrences and interactions,timeslice,timeslice,OccurrenceUsage,timeslice,8.2.3.9,timeslice,=
+Occurrences and interactions,event occurrence def,event_occurrence_def,OccurrenceDefinition,event-occurrence-def,8.2.3.9,event-occurrence-def,=
+Occurrences and interactions,event occurrence,event_occurrence,EventOccurrenceUsage,event-occurrence,8.2.3.9,event-occurrence,=
+Occurrences and interactions,portion (occurrence ◖— snapshot/timeslice) ≈,portion,OccurrenceUsage,portion-relationship,8.2.3.9,portion-relationship,D4
+Occurrences and interactions,lifeline,part,PartUsage,sq-part lifeline,8.2.3.9,sq-part lifeline,=
+Occurrences and interactions,event on a lifeline,event_occurrence,EventOccurrenceUsage,sq-ev-occurrence-label,8.2.3 (images only),,I3
+Occurrences and interactions,message,message,FlowUsage,message,8.2.3.16,message,=
+Occurrences and interactions,event (occurrence → event),event,EventOccurrenceUsage,event-edge,8.2.3.9,event-edge,=
+Occurrences and interactions,succession (sequence),succession,SuccessionAsUsage,sq-succession,8.2.3.9,sq-succession,=
+Occurrences and interactions,message on a connection,message,FlowUsage,message-node-r,8.2.3.16,message-node-r,D5
+Views and metadata,view frame,view,ViewUsage,framed-view,8.2.3.26,framed-view,D8
+Views and metadata,view frame with info compartments,view,ViewUsage,framed-view view-frame-info-compartment-bl view-frame-info-compartment-br,8.2.3.26,framed-view view-frame-info-compartment-bl view-frame-info-compartment-br,D7 D8
+Views and metadata,view def,view_def,ViewDefinition,view-def,8.2.3.26,view-def,=
+Views and metadata,view,view,ViewUsage,view,8.2.3.26,view,=
+Views and metadata,viewpoint def,viewpoint_def,ViewpointDefinition,viewpoint-def,8.2.3.26,viewpoint-def,=
+Views and metadata,viewpoint,viewpoint,ViewpointUsage,viewpoint,8.2.3.26,viewpoint,=
+Views and metadata,expose,expose,MembershipExpose,expose-r,8.2.3.26,expose-r,=
+Views and metadata,expose all members (::*),expose,NamespaceExpose,toplevel-expose-r,8.2.3.26,toplevel-expose-r,=
+Views and metadata,expose recursively (::**),expose,NamespaceExpose,recursive-expose-r,8.2.3.26,recursive-expose-r,=
+Views and metadata,metadata def,metadata_def,MetadataDefinition,metadata-def,8.2.3.27,metadata-def,=
+Views and metadata,metadata (on an element),metadata,MetadataUsage,metadata-feature-annotation-node,8.2.3.27,metadata-feature-annotation-node,=
+Views and metadata,def with a user keyword (#),extended_def,Definition,extended-def,8.2.3.6,extended-def,=
+Views and metadata,usage with a user keyword (#),extended_usage,Usage,extended-usage,8.2.3.6,extended-usage,=
+Views and metadata,textual representation,rep,TextualRepresentation,textual-representation-node,8.2.3.4,textual-representation-node,=
+Starter templates,template · part decomposition,part_def,PartDefinition,part-def part composite-feature-membership,8.2.3.6 8.2.3.11,part-def part composite-feature-membership,C
+Starter templates,"template · interconnection (parts, ports, flow)",part,PartUsage,part port-l-1 port-r-1 pdh-2 connection-graphical-1 flow,8.2.3.11 8.2.3.12 8.2.3.13 8.2.3.16,part port-l port-r pdh connection-graphical flow,C
+Starter templates,template · action flow,start,ActionUsage,start-node action decision-node merge-node done-node aflow-succession,8.2.3.17,start-node action decision-node merge-node done-node aflow-succession,C
+Starter templates,template · state machine,state_def,StateDefinition,state-def state start-node st-succession-1 transition-1 state-entry-action,8.2.3.17 8.2.3.18,state-def state start-node st-succession transition state-entry-action,C
+Starter templates,template · requirement with satisfy and verify,requirement,RequirementUsage,requirement documentation-compartment part verification satisfy-edge verify-relationship,8.2.3.4 8.2.3.11 8.2.3.21 8.2.3.24,requirement documentation-compartment part verification satisfy-edge verify-relationship,C
+Starter templates,template · use cases,actor,PartUsage,actor-1 use-case subject distinguished-parameter-link include-use-case-relationship,8.2.3.21 8.2.3.25,actor use-case subject distinguished-parameter-link include-use-case-relationship,C
+Starter templates,template · sequence (messages between lifelines),part,PartUsage,sq-part lifeline message,8.2.3.9 8.2.3.16,sq-part lifeline message,C
+Starter templates,template · packages with import,package,Package,package-with-name-in-tab part-def action-def import,8.2.3.5 8.2.3.11 8.2.3.17,package-with-name-in-tab part-def action-def import,C

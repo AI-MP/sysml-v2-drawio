@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this library in a publication, please cite it as below."
+title: "SysML v2 Shape Library for draw.io"
+type: software
+authors:
+  - name: "AI Marketplace GmbH"
+    website: "https://www.ki-marktplatz.com"
+version: "1.0.0"
+date-released: "2026-12-16"
+license: Apache-2.0
+repository-code: "https://github.com/AI-MP/sysml-v2-drawio"
+abstract: >-
+  196 draw.io shapes for SysML v2 diagrams, drawn after the graphical notation of
+  OMG SysML 2.0 (clause 8.2.3), each traced to the OMG picture it follows.
+keywords:
+  - SysML v2
+  - draw.io
+  - diagrams.net
+  - MBSE
+  - systems engineering
+  - shape library

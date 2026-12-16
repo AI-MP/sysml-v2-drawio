@@ -1,0 +1,39 @@
+name: Does not work in my draw.io
+description: The library does not load, or a shape breaks, in a draw.io you use.
+labels: ["loading"]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - draw.io Desktop
+        - app.diagrams.net (web)
+        - draw.io for Confluence
+        - draw.io for Jira
+        - draw.io in VS Code
+        - Other (say below)
+    validations:
+      required: true
+  - type: input
+    id: drawio
+    attributes:
+      label: draw.io version
+      description: Help › About.
+      placeholder: "32.7.4"
+  - type: dropdown
+    id: how
+    attributes:
+      label: How you loaded the library
+      options:
+        - One-click link
+        - File › Open Library from › URL
+        - File › Open Library from › Device
+        - Added by an administrator (Confluence / Jira)
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw. An error message or screenshot helps.
+    validations:
+      required: true

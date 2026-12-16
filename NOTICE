@@ -1,0 +1,15 @@
+SysML v2 Shape Library for draw.io
+Copyright 2026 AI Marketplace GmbH (https://www.ki-marktplatz.com)
+
+The shapes, the generator, the tools and the example diagrams are licensed under the
+Apache License, Version 2.0 (see LICENSE). The whitepaper in docs/ is licensed under
+Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+
+The names and logos of AI Marketplace and TESSA are not licensed under either licence.
+
+The shapes follow the graphical notation of the OMG Systems Modeling Language (SysML) 2.0,
+clause 8.2.3. This distribution contains no OMG files.
+
+OMG, SysML and Systems Modeling Language are trademarks of Object Management Group, Inc.
+draw.io is a trademark of JGraph Ltd. This library is not a product of, and is not endorsed
+by, the Object Management Group.

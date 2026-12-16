@@ -1,0 +1,31 @@
+name: A shape differs from SysML v2
+description: A shape does not look the way the OMG SysML 2.0 specification draws it.
+labels: ["shape"]
+body:
+  - type: input
+    id: shape
+    attributes:
+      label: Shape
+      description: Palette and shape name, as in the draw.io sidebar or docs/coverage.md.
+      placeholder: "Behaviour · accept action"
+    validations:
+      required: true
+  - type: input
+    id: omg
+    attributes:
+      label: OMG picture or clause
+      description: The OMG picture (file name in bnf/images of SysML-v2-Release) or the sub-clause of 8.2.3.
+      placeholder: "accept-action-node · 8.2.3.17"
+  - type: textarea
+    id: difference
+    attributes:
+      label: What is different
+      description: What the specification shows and what the shape shows. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Library version
+      description: In the shape's data (Edit Data › library) or in VERSION.
+      placeholder: "1.0.0"
