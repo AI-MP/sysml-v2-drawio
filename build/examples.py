@@ -12,17 +12,16 @@ import html
 from pathlib import Path
 
 from build_library import (DASH, DIAMOND, DONE, DOWN, ENTRY_BOTTOM, ENTRY_LEFT, ENTRY_TOP, EXIT_BOTTOM, EXIT_RIGHT,
-                           EXIT_TOP, FRAME, ACTOR, NO_HEADS, OPEN, START, COMPOSITE, flow_on_connection, link, node,
+                           EXIT_TOP, ACTOR, NO_HEADS, OPEN, START, COMPOSITE, flow_on_connection, link, node, view_frame,
                            port_style, vertex)
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "examples" / "Mars-rover.drawio"
 
 
-def frame(cid: str, name: str, w: float, h: float) -> str:
+def frame(cid: str, name: str, w: float, h: float) -> list[str]:
     """The view frame around a page: «view» and the view's name in the tab (view-frame-name-compartment)."""
-    return vertex(cid, f"«view» {name}", FRAME.replace("width=110", "width=200"), 0, 0, w, h, kind="view",
-                  metaclass="ViewUsage")
+    return view_frame(cid, f"«view» {name}", 0, 0, w, h, tab_w=200)
 
 
 def port(cid: str, name: str, parent: str, side: str, direction: str, at: float) -> str:
@@ -32,7 +31,7 @@ def port(cid: str, name: str, parent: str, side: str, direction: str, at: float)
 
 
 def structure() -> list[str]:
-    c = [frame("f", "roverStructure", 900, 640)]
+    c = [*frame("f", "roverStructure", 900, 640)]
     # Decomposition: the rover and its four subsystems.
     c.append(node("rv", "part def", "MarsRover", 355, 50, 190, usage=False, kind="part_def", metaclass="PartDefinition",
                   compartments=[("attributes", ["mass : MassValue", "maxSpeed : SpeedValue"])], h=90))
@@ -61,7 +60,7 @@ def structure() -> list[str]:
 
 
 def behaviour() -> list[str]:
-    c = [frame("f", "roverBehaviour", 900, 640)]
+    c = [*frame("f", "roverBehaviour", 900, 640)]
     trans = dict(kind="transition", metaclass="TransitionUsage", parent="sm")
     c += [
         node("sm", "state def", "RoverModes", 40, 50, 560, 300, usage=False, kind="state_def", metaclass="StateDefinition",
@@ -111,7 +110,7 @@ def behaviour() -> list[str]:
 
 
 def requirements() -> list[str]:
-    c = [frame("f", "roverRequirements", 900, 640)]
+    c = [*frame("f", "roverRequirements", 900, 640)]
     up = "exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryY=1;entryDy=0;entryDx=0;"
     c += [
         node("r1", "requirement", "slope : SlopeRequirement", 60, 60, 240, 90, kind="requirement",

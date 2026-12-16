@@ -199,8 +199,12 @@ NOTE_HEAD = css("shape=note;size=12", TEXT, "align=left;verticalAlign=top;overfl
 
 def note_head(head: str, body: str) -> str:
     return f'<div style="padding:4px 8px 0 8px"><div style="text-align:center">{head}</div>{body}</div>'
+#: draw.io's rectangle with a style per corner; the corner size stays fixed (in px) when the shape is resized.
+CORNER_RECT = "shape=mxgraph.basic.rect;rectStyle=square;absoluteCornerSize=1;indent=0"
+#: framed-view: square top-left corner, the other three rounded; «view» and the name sit in the tab.
 FRAME = css(
-    "shape=umlFrame;width=110;height=22",
+    CORNER_RECT,
+    "size=8;topLeftStyle=square;topRightStyle=rounded;bottomRightStyle=rounded;bottomLeftStyle=rounded",
     "container=1;collapsible=0;recursiveResize=0",
     TEXT,
     "whiteSpace=nowrap;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2",
@@ -208,6 +212,28 @@ FRAME = css(
     LINE,
     "strokeWidth=1.2",
 )
+#: view-frame-name-compartment: the tab's outline (bottom and right side, bottom-right corner rounded), drawn over the
+#: frame's own label. pointerEvents=0: a click on the name selects the frame and a double-click edits it; the tab's
+#: border still selects the tab, to make it wider for a long name.
+FRAME_TAB = css(CORNER_RECT, "size=6;top=0;left=0;bottomRightStyle=rounded", "fillColor=none", LINE, "strokeWidth=1.2",
+                "editable=0;movable=0;rotatable=0;deletable=0;connectable=0;pointerEvents=0")
+#: view-frame-info-compartment-bl/br: rounded on the inner corner and on the frame's corner it sits in.
+INFO_CORNERS = {"bl": "topRightStyle=rounded;bottomLeftStyle=rounded",
+                "br": "topLeftStyle=rounded;bottomRightStyle=rounded"}
+
+
+def view_frame(cid: str, name: str, x: float, y: float, w: float, h: float, *, tab_w: int = 110,
+               info: dict[str, tuple[str, int]] | None = None) -> list[str]:
+    """framed-view: the frame, its name tab and the info compartments (corner -> (text, width)), which stay in their
+    corners when the frame is resized."""
+    cells = [vertex(cid, name, FRAME, x, y, w, h, kind="view", metaclass="ViewUsage"),
+             vertex(f"{cid}t", "", FRAME_TAB, 0, 0, tab_w, 22, parent=cid)]
+    for corner, (text, iw) in (info or {}).items():
+        style = css(CORNER_RECT, "size=8", INFO_CORNERS[corner], TEXT, "fontSize=9;align=left;spacingLeft=4",
+                    f"fillColor={PAPER}", LINE)
+        rx, ox = (0, 0) if corner == "bl" else (1, -iw)
+        cells.append(vertex(f"{cid}{corner}", text, style, rx, 1, iw, 24, parent=cid, relative=True, offset=(ox, -24)))
+    return cells
 PORT_LABEL = css(
     f"fontColor={INK};fontSize=9;html=1",
     "resizable=0;rotatable=0",
@@ -600,8 +626,7 @@ def behaviour() -> Palette:
         line("succession between states", "", OPEN, kind="succession", metaclass="SuccessionAsUsage"),
         line("succession between states (dashed)", "", OPEN, kind="succession", metaclass="SuccessionAsUsage", dashed=DASH),
         line("binding (action parameters)", "=", NO_HEADS, kind="binding", metaclass="BindingConnectorAsUsage"),
-        simple("flow on a connection", "«flow» fuel", css(_on_line_marker("filled"), ON_LINE), 40, 10, kind="flow",
-               metaclass="FlowUsage"),
+        on_connection("flow on a connection", "«flow» fuel", "filled", "flow"),
     ]
     return p
 
@@ -736,8 +761,7 @@ def occurrences() -> Palette:
         line("message", "«message»<br>ignite", MESSAGE, kind="message", metaclass="FlowUsage"),
         line("event (occurrence → event)", "«event»", OPEN, kind="event", metaclass="EventOccurrenceUsage"),
         line("succession (sequence)", "«succession»", OPEN, kind="succession", metaclass="SuccessionAsUsage", dashed=DASH),
-        simple("message on a connection", "«message» ignite", css(_on_line_marker("open"), ON_LINE), 40, 10,
-               kind="message", metaclass="FlowUsage"),
+        on_connection("message on a connection", "«message» ignite", "open", "message"),
     ]
     return p
 
@@ -745,14 +769,10 @@ def occurrences() -> Palette:
 def views() -> Palette:
     p = Palette("SysML-v2-6-Views.xml", "SysML v2 · Views and metadata")
     p.entries += [
-        simple("view frame", "«view» ViewName", FRAME, 210, 140, kind="view", metaclass="ViewUsage"),
-        Entry("view frame with info compartments", [
-            vertex("2", "«view» ViewName", FRAME, 0, 0, 290, 160, kind="view", metaclass="ViewUsage"),
-            vertex("3", "filter @Safety;", css("rounded=1;arcSize=20", TEXT, "fontSize=9;align=left;spacingLeft=4",
-                   f"fillColor={PAPER}", LINE), 160, 136, 130, 24, parent="2"),
-            vertex("4", "expose VehicleModel::**;", css("rounded=1;arcSize=20", TEXT, "fontSize=9;align=left;spacingLeft=4",
-                   f"fillColor={PAPER}", LINE), 0, 136, 140, 24, parent="2"),
-        ], 290, 160),
+        Entry("view frame", view_frame("2", "«view» ViewName", 0, 0, 210, 140), 210, 140),
+        Entry("view frame with info compartments", view_frame(
+            "2", "«view» ViewName", 0, 0, 290, 160,
+            info={"bl": ("expose VehicleModel::**;", 140), "br": ("filter @Safety;", 130)}), 290, 160),
         box("view def", "view def", "StructureView", usage=False, kind="view_def", metaclass="ViewDefinition"),
         box("view", "view", "vehicleStructure : StructureView", usage=True, kind="view", metaclass="ViewUsage"),
         box("viewpoint def", "viewpoint def", "SafetyViewpoint", usage=False, kind="viewpoint_def",
@@ -808,11 +828,23 @@ def t_decomposition() -> Entry:
     return Entry("template · part decomposition", cells, 510, 180)
 
 
+def on_line_marker(cid: str, label: str, parent: str, *, head: str = "filled", kind: str = "flow") -> str:
+    """flow-node-r / message-node-r: the ▶ and its label, a child of the line, in its middle; it moves with the line.
+    It does not turn with it: on a vertical line turn it in Arrange."""
+    return vertex(cid, label, css(_on_line_marker(head), ON_LINE), 0, 0, 40, 10, parent=parent, relative=True,
+                  offset=(-20, -5), kind=kind, metaclass="FlowUsage")
+
+
 def flow_on_connection(cid: str, label: str, src: str, tgt: str, *, parent: str = "1") -> list[str]:
     """flow-on-connection: a plain line port to port, the flow's ▶ and label riding in its middle (draw it left to right)."""
     return [link(cid, "", NO_HEADS, src, tgt, kind="connect", metaclass="ConnectionUsage", parent=parent),
-            vertex(f"{cid}m", label, css(_on_line_marker("filled"), ON_LINE), 0, 0, 40, 10, parent=cid, relative=True,
-                   offset=(-20, -5), kind="flow", metaclass="FlowUsage")]
+            on_line_marker(f"{cid}m", label, cid)]
+
+
+def on_connection(title: str, label: str, head: str, kind: str) -> Entry:
+    """flow-on-connection as a palette line: a connection with the flow or message ▶ already on it (D5)."""
+    return Entry(title, [edge("2", "", edge_style(NO_HEADS), 0, 20, 160, 20, kind="connect", metaclass="ConnectionUsage"),
+                         on_line_marker("3", label, "2", head=head, kind=kind)], 160, 40, edge=True)
 
 
 def t_interconnection() -> Entry:

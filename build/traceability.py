@@ -16,10 +16,8 @@ NOTES = {
     "C": "Composed: an example or template built only from the listed OMG pictures.",
     "D1": "Approximation: triangle + a separate mark for the dots or bar (no such arrowhead in draw.io).",
     "D4": "Approximation: portion end as a filled circle (draw.io has no ◖ end).",
-    "D5": "Approximation: the small arrow on a connection is a separate shape, not part of the line.",
-    "D7": "Approximation: the info compartment rounds every corner; OMG rounds only the inner one.",
-    "D8": "Approximation: the view frame is draw.io's UML frame (square corners, cut tab corner); OMG rounds the "
-          "frame's right-hand corners and the tab's corner.",
+    "D5": "Approximation: the small arrow rides on the line and moves with it, but does not turn with it "
+          "(on a vertical line, turn it in Arrange).",
     "I1": "Interpretation: OMG pictures the arrows (pdh/pdv); which arrow means in or out on which border is ours "
           "(the arrow points into the owner for in, out of it for out).",
     "I2": "Interpretation: conjugation shown by ~ before the port type, as in the textual notation; no own picture.",
@@ -208,11 +206,11 @@ OMG: dict[str, tuple[list[str], str]] = {
     "message": (["message"], "="),
     "event (occurrence → event)": (["event-edge"], "="),
     "succession (sequence)": (["sq-succession"], "="),
-    "message on a connection": (["message-node-r"], "D5"),
+    "message on a connection": (["flow-on-connection", "message-node-r"], "D5"),
     # 6 Views
-    "view frame": (["framed-view"], "D8"),
+    "view frame": (["framed-view"], "="),
     "view frame with info compartments": (["framed-view", "view-frame-info-compartment-bl",
-                                           "view-frame-info-compartment-br"], "D7 D8"),
+                                           "view-frame-info-compartment-br"], "="),
     "view def": (["view-def"], "="),
     "view": (["view"], "="),
     "viewpoint def": (["viewpoint-def"], "="),

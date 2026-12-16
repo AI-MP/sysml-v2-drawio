@@ -97,7 +97,7 @@ Behaviour,else branch,succession,TransitionUsage,else-branch,8.2.3.17,else-branc
 Behaviour,succession between states,succession,SuccessionAsUsage,st-succession-1,8.2.3.18,st-succession,=
 Behaviour,succession between states (dashed),succession,SuccessionAsUsage,st-succession-2,8.2.3.18,st-succession,=
 Behaviour,binding (action parameters),binding,BindingConnectorAsUsage,binding-connection,8.2.3.13,binding-connection,=
-Behaviour,flow on a connection,flow,FlowUsage,flow-on-connection flow-node-r,8.2.3.16,flow-on-connection flow-node-r,D5
+Behaviour,flow on a connection,connect,ConnectionUsage,flow-on-connection flow-node-r,8.2.3.16,flow-on-connection flow-node-r,D5
 Requirements and use cases,requirement def,requirement_def,RequirementDefinition,requirement-def,8.2.3.21,requirement-def,=
 Requirements and use cases,requirement def with doc,requirement_def,RequirementDefinition,requirement-def documentation-compartment attributes-compartment require-constraints-compartment,8.2.3.4 8.2.3.7 8.2.3.21,requirement-def documentation-compartment attributes-compartment require-constraints-compartment,=
 Requirements and use cases,requirement,requirement,RequirementUsage,requirement documentation-compartment,8.2.3.4 8.2.3.21,requirement documentation-compartment,=
@@ -173,9 +173,9 @@ Occurrences and interactions,event on a lifeline,event_occurrence,EventOccurrenc
 Occurrences and interactions,message,message,FlowUsage,message,8.2.3.16,message,=
 Occurrences and interactions,event (occurrence → event),event,EventOccurrenceUsage,event-edge,8.2.3.9,event-edge,=
 Occurrences and interactions,succession (sequence),succession,SuccessionAsUsage,sq-succession,8.2.3.9,sq-succession,=
-Occurrences and interactions,message on a connection,message,FlowUsage,message-node-r,8.2.3.16,message-node-r,D5
-Views and metadata,view frame,view,ViewUsage,framed-view,8.2.3.26,framed-view,D8
-Views and metadata,view frame with info compartments,view,ViewUsage,framed-view view-frame-info-compartment-bl view-frame-info-compartment-br,8.2.3.26,framed-view view-frame-info-compartment-bl view-frame-info-compartment-br,D7 D8
+Occurrences and interactions,message on a connection,connect,ConnectionUsage,flow-on-connection message-node-r,8.2.3.16,flow-on-connection message-node-r,D5
+Views and metadata,view frame,view,ViewUsage,framed-view,8.2.3.26,framed-view,=
+Views and metadata,view frame with info compartments,view,ViewUsage,framed-view view-frame-info-compartment-bl view-frame-info-compartment-br,8.2.3.26,framed-view view-frame-info-compartment-bl view-frame-info-compartment-br,=
 Views and metadata,view def,view_def,ViewDefinition,view-def,8.2.3.26,view-def,=
 Views and metadata,view,view,ViewUsage,view,8.2.3.26,view,=
 Views and metadata,viewpoint def,viewpoint_def,ViewpointDefinition,viewpoint-def,8.2.3.26,viewpoint-def,=

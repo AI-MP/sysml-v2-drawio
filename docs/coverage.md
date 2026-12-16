@@ -109,7 +109,7 @@ Every shape of the library, the OMG pictures it follows, the sub-clause of SysML
 | succession between states | `succession` | SuccessionAsUsage | st-succession-1 | 8.2.3.18 | = |
 | succession between states (dashed) | `succession` | SuccessionAsUsage | st-succession-2 | 8.2.3.18 | = |
 | binding (action parameters) | `binding` | BindingConnectorAsUsage | binding-connection | 8.2.3.13 | = |
-| flow on a connection | `flow` | FlowUsage | flow-on-connection flow-node-r | 8.2.3.16 | D5 |
+| flow on a connection | `connect` | ConnectionUsage | flow-on-connection flow-node-r | 8.2.3.16 | D5 |
 
 ## Requirements and use cases (35)
 
@@ -200,14 +200,14 @@ Every shape of the library, the OMG pictures it follows, the sub-clause of SysML
 | message | `message` | FlowUsage | message | 8.2.3.16 | = |
 | event (occurrence → event) | `event` | EventOccurrenceUsage | event-edge | 8.2.3.9 | = |
 | succession (sequence) | `succession` | SuccessionAsUsage | sq-succession | 8.2.3.9 | = |
-| message on a connection | `message` | FlowUsage | message-node-r | 8.2.3.16 | D5 |
+| message on a connection | `connect` | ConnectionUsage | flow-on-connection message-node-r | 8.2.3.16 | D5 |
 
 ## Views and metadata (14)
 
 | Shape | kind | metaclass | OMG pictures | Sub-clause | Fidelity |
 |---|---|---|---|---|---|
-| view frame | `view` | ViewUsage | framed-view | 8.2.3.26 | D8 |
-| view frame with info compartments | `view` | ViewUsage | framed-view view-frame-info-compartment-bl view-frame-info-compartment-br | 8.2.3.26 | D7 D8 |
+| view frame | `view` | ViewUsage | framed-view | 8.2.3.26 | = |
+| view frame with info compartments | `view` | ViewUsage | framed-view view-frame-info-compartment-bl view-frame-info-compartment-br | 8.2.3.26 | = |
 | view def | `view_def` | ViewDefinition | view-def | 8.2.3.26 | = |
 | view | `view` | ViewUsage | view | 8.2.3.26 | = |
 | viewpoint def | `viewpoint_def` | ViewpointDefinition | viewpoint-def | 8.2.3.26 | = |

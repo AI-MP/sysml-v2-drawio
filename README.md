@@ -71,18 +71,16 @@ Per shape, the first code in [docs/coverage.md](docs/coverage.md):
 
 | Code | Meaning | Shapes |
 |---|---|---|
-| `=` | Drawn as the OMG picture | 157 |
+| `=` | Drawn as the OMG picture | 159 |
 | C | Composed only from OMG pictures (examples, templates) | 10 |
 | I | Our interpretation where OMG leaves a choice open (I1 port direction per border, I2 conjugation `~`, I3 picture not referred to by the grammar, I4 keyword variant) | 21 |
-| D | Approximation, because draw.io cannot draw the OMG picture | 8 |
+| D | Approximation, because draw.io cannot draw the OMG picture | 6 |
 
 | Deviation | OMG | Here |
 |---|---|---|
 | D1 Typing, reference subsetting, redefinition | Triangle head with 2 dots, 4 dots or a bar | Triangle head plus a separate mark near the head. On long, vertical or bent lines the mark can sit off the head |
 | D4 Portion end | Filled circle with a wedge cut out (◖) | Filled circle |
-| D5 Flow or message on a connection | A small arrow that is part of the connection | A small shape you place on the line; it does not move with it |
-| D7 Info compartment | Only the inner corner rounded | All corners rounded |
-| D8 View frame | Right-hand corners and tab corner rounded | draw.io's UML frame (square corners, cut tab corner) |
+| D5 Flow or message on a connection | A small arrow that is part of the connection | A connection with the arrow on it; the arrow moves with the line but does not turn with it (on a vertical line, turn it in Arrange) |
 
 Notation choices: a transition label may leave out the effect, as the textual grammar allows. Concise keywords
 (*individual def*, *satisfy requirement*, …) are conventions (I4). `#Safety def` alone needs `Safety` to be semantic
