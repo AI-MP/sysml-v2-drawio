@@ -4,7 +4,7 @@
 draws them (SysML 2.0, clause 8.2.3, Graphical Notation). Every shape is traced to the OMG picture it follows.
 Free to use, also commercially: Apache-2.0. By [AI Marketplace](https://www.ki-marktplatz.com).
 
-![A Mars rover drawn with the library: decomposition and interconnection](previews/example-1-structure.png)
+![draw.io with the SysML v2 palettes: shapes dragged in, a starter diagram, the shape data of a part](previews/demo.gif)
 
 ## Open it in one click
 
@@ -45,6 +45,8 @@ picture and sub-clause: [docs/coverage.md](docs/coverage.md).
 ## The example
 
 `examples/Mars-rover.drawio`: a Mars rover on three pages, drawn only with shapes from the library.
+
+![A Mars rover drawn with the library: decomposition and interconnection](previews/example-1-structure.png)
 
 | [Structure](previews/example-1-structure.png) | [Behaviour](previews/example-2-behaviour.png) | [Requirements and use cases](previews/example-3-requirements.png) |
 |---|---|---|
