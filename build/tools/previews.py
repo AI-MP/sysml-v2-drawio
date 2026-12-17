@@ -2,7 +2,8 @@
 
     python tools/previews.py        (after build_library.py and examples.py; needs draw.io Desktop)
 
-Writes previews/palette-N-<name>.png and previews/example-N-<page>.png.
+Writes previews/palette-N-<name>.png, previews/diagram-N-<name>.png (the palettes by diagram type) and
+previews/example-N-<page>.png.
 """
 import os
 import subprocess
@@ -42,6 +43,10 @@ def main() -> None:
             name = p.file.removeprefix(f"SysML-v2-{i}-").removesuffix(".xml").lower()
             src = b.write_overview([p], Path(tmp) / f"p{i}.drawio", boxes_file=None)
             export(src, OUT / f"palette-{i}-{name}.png")
+        for i, p in enumerate(b.diagrams(palettes), 1):
+            name = p.file.removeprefix(f"SysML-v2-D{i}-").removesuffix(".xml").lower()
+            src = b.write_overview([p], Path(tmp) / f"d{i}.drawio", boxes_file=None)
+            export(src, OUT / f"diagram-{i}-{name}.png")
     for i, name in enumerate(("structure", "behaviour", "requirements"), 1):
         export(HERE / "examples" / "Mars-rover.drawio", OUT / f"example-{i}-{name}.png", page=i)
     for f in sorted(OUT.glob("*.png")):

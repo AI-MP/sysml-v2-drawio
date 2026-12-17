@@ -45,7 +45,7 @@ const srv = http.createServer((req, res) => {
       } catch (e) { r.bad.push('load: ' + e.message); }
       out.push(r);
     }
-    out.push({ sidebarTitles: [...document.querySelectorAll('.geSidebarContainer .geTitle')].map((e) => e.textContent.trim()).filter((t) => /SysML/.test(t)) });
+    out.push({ sidebarTitles: [...document.querySelectorAll('.geSidebarContainer .geTitle')].map((e) => e.textContent.trim()).filter((t) => /SysML| diagram$/.test(t)) });
     return out;
   }, libs);
   console.log(JSON.stringify(report, null, 1));

@@ -2,6 +2,8 @@
 
 196 shapes for drawing SysML v2 diagrams in [draw.io](https://www.drawio.com), drawn the way the OMG specification
 draws them (SysML 2.0, clause 8.2.3, Graphical Notation). Every shape is traced to the OMG picture it follows.
+Two arrangements of the same shapes: 7 palettes **by diagram type** (interconnection, action flow, requirements, …),
+with the shapes that diagram needs, and 7 palettes **by kind**, with every shape.
 Free to use, also commercially: Apache-2.0. By [AI Marketplace](https://www.ki-marktplatz.com).
 
 ![draw.io with the SysML v2 palettes: shapes dragged in, a starter diagram, the shape data of a part](previews/demo.gif)
@@ -10,9 +12,11 @@ Free to use, also commercially: Apache-2.0. By [AI Marketplace](https://www.ki-m
 
 | | |
 |---|---|
-| **The library as 7 palettes** | [Open in draw.io](https://app.diagrams.net/?splash=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-1-Structure.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-2-Behaviour.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-3-Requirements.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-4-Relationships.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-5-Occurrences.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-6-Views.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-7-Templates.xml) |
+| **By diagram type, then by kind** (14 palettes, the diagram types on top) | [Open in draw.io](https://app.diagrams.net/?splash=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D1-Interconnection.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D2-ActionFlow.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D3-Requirements.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D4-UseCase.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D5-StateTransition.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D6-Sequence.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D7-General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-1-Structure.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-2-Behaviour.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-3-Requirements.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-4-Relationships.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-5-Occurrences.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-6-Views.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-7-Templates.xml) |
+| **By diagram type** (7 palettes) | [Open in draw.io](https://app.diagrams.net/?splash=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D1-Interconnection.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D2-ActionFlow.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D3-Requirements.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D4-UseCase.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D5-StateTransition.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D6-Sequence.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D7-General.xml) |
+| **By kind** (7 palettes, every shape) | [Open in draw.io](https://app.diagrams.net/?splash=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-1-Structure.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-2-Behaviour.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-3-Requirements.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-4-Relationships.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-5-Occurrences.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-6-Views.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-7-Templates.xml) |
 | **The library as one palette** | [Open in draw.io](https://app.diagrams.net/?splash=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibrary-single%2FSysML-v2.xml) |
-| **The Mars rover example, with the 7 palettes** | [Open in draw.io](https://app.diagrams.net/?splash=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-1-Structure.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-2-Behaviour.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-3-Requirements.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-4-Relationships.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-5-Occurrences.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-6-Views.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-7-Templates.xml#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Fexamples%2FMars-rover.drawio) |
+| **The Mars rover example, with the 14 palettes** | [Open in draw.io](https://app.diagrams.net/?splash=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D1-Interconnection.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D2-ActionFlow.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D3-Requirements.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D4-UseCase.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D5-StateTransition.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D6-Sequence.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2Fby-diagram%2FSysML-v2-D7-General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-1-Structure.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-2-Behaviour.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-3-Requirements.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-4-Relationships.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-5-Occurrences.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-6-Views.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Flibraries%2FSysML-v2-7-Templates.xml#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FAI-MP%2Fsysml-v2-drawio%2Fv1.0.0%2Fexamples%2FMars-rover.drawio) |
 
 The links open app.diagrams.net with the files of release v1.0.0 from this repository: nothing to install, no
 account. draw.io keeps the palettes for your next visit.
@@ -21,13 +25,30 @@ account. draw.io keeps the palettes for your next visit.
 
 | Where | How |
 |---|---|
-| draw.io Desktop, app.diagrams.net | Download the files, then **File › Open Library from › Device…** and pick the 7 files in `libraries/`, *or* the one file in `library-single/`. Not both: every shape would show twice |
-| By URL | **File › Open Library from › URL** and a file's raw address, e.g. `https://raw.githubusercontent.com/AI-MP/sysml-v2-drawio/v1.0.0/libraries/SysML-v2-1-Structure.xml` |
+| draw.io Desktop, app.diagrams.net | Download the files, then **File › Open Library from › Device…** and pick the 7 files in `libraries/by-diagram/`, the 7 in `libraries/`, or both; *or* the one file in `library-single/`. Not that one with the others: every shape would show twice in one list. draw.io shows the file opened last on top: open `libraries/` first to keep the diagram types on top |
+| By URL | **File › Open Library from › URL** and a file's raw address, e.g. `https://raw.githubusercontent.com/AI-MP/sysml-v2-drawio/v1.0.0/libraries/by-diagram/SysML-v2-D1-Interconnection.xml` or `https://raw.githubusercontent.com/AI-MP/sysml-v2-drawio/v1.0.0/libraries/SysML-v2-1-Structure.xml` |
 | Confluence, Jira (draw.io app) | An administrator adds the files under draw.io Configuration › Custom Libraries. Not tested yet: tell us if it works for you |
 
 Tested with draw.io 32.7.4: every file loads in the editor, from a file and by URL, and every shape decodes.
 
-## The palettes
+## The palettes by diagram type
+
+| # | Palette | Shapes | Holds |
+|---|---|---|---|
+| D1 | [Interconnection diagram](previews/diagram-1-interconnection.png) | 39 | Parts, ports on each border × in/out/inout, conjugated and reference ports, connections, interfaces, flows, binding, n-ary connection, proxy, item/port/interface/connection/flow definitions, allocate, comments, the interconnection template |
+| D2 | [Action flow diagram](previews/diagram-2-actionflow.png) | 37 | Actions, parameters, start/done/terminate, fork/join/decide/merge, successions with guard and else, flows, binding, accept/send, assign, if, loops, swimlanes, calculations, perform, comments, the action flow template |
+| D3 | [Requirements diagram](previews/diagram-3-requirements.png) | 36 | Requirements, satisfy, verify, dependency, allocate, specialization, the part or action that satisfies, constraints (assume/require/assert), concerns, stakeholders, verification and analysis cases, package, comments, the requirements template |
+| D4 | [Use case diagram](previews/diagram-4-usecase.png) | 15 | Use cases, actors, subject, include, specialization, requirement, part, perform, comments, the use case template |
+| D5 | [State machine diagram](previews/diagram-5-statetransition.png) | 25 | States (entry/do/exit), exhibit, transitions with guard and else, successions between states, start/done, decide/fork/join, accept/send, comments, the state machine template |
+| D6 | [Sequence diagram](previews/diagram-6-sequence.png) | 18 | Lifelines, events, messages, sequence successions, occurrences, individuals, snapshots, timeslices, portions, comments, the sequence template |
+| D7 | [General diagram](previews/diagram-7-general.png) | 53 | Packages and imports, definitions and usages, attributes, enumerations, specialization, typing, subsetting, redefinition, memberships, dependencies, metadata and user keywords, views, viewpoints, expose, comments, documentation, textual representation, two templates |
+
+The same shapes as the palettes by kind, copied, not redrawn: a shape can sit in several diagram types. 185 of the 196
+shapes are in at least one; the other 11 (ports drawn as a box or large, reference ports on the right, top and bottom
+border, allocation definition and usage, connection definition as a line, item reference, flow as a box) are in the
+palettes by kind.
+
+## The palettes by kind
 
 | # | Palette | Shapes | Covers |
 |---|---|---|---|
@@ -107,7 +128,7 @@ The whitepaper describes the sources, the method and every check.
 | 2. OMG's sources | Clone `github.com/Systems-Modeling/SysML-v2-Release`, check out `9546486f49f7`. `bnf/SysML-graphical-bnf.kgbnf` must have SHA-256 `273eed9d4ada36f10de7d1fa816e66af5bd8796159797e1d892f8eff06516c97` (CRLF line ends) or `f70506f9f0b89b473cb46cb37115216dfb309940d227ee1b8be1f9cfbbd0983e` (LF) |
 | 3. Rebuild and trace | Copy the grammar into `build/reference/omg-bnf/` and `bnf/images` into `build/reference/omg-bnf-images/`, then `python build/build_library.py` (Python 3.12). It checks every trace against OMG's files and writes the libraries under `build/`; with zlib 1.3.1 they are byte-identical to `libraries/` |
 | 4. Compare | `build/tools/crops.py` cuts each shape out of the overview, `build/tools/compare.cjs` sets it next to its OMG pictures (needs draw.io Desktop, Pillow, Node with Playwright) |
-| 5. Load | `node build/tools/verify.cjs <draw.io webapp folder> libraries out.png` loads every shape in draw.io's own editor; `build/tools/url_test.cjs` (same arguments) loads the libraries by URL, as a one-click link does |
+| 5. Load | `node build/tools/verify.cjs <draw.io webapp folder> libraries out.png` loads every shape in draw.io's own editor (and `libraries/by-diagram` the same way); `build/tools/url_test.cjs` (same arguments) loads the libraries by URL, as a one-click link does |
 
 ## Licence and credit
 
@@ -129,7 +150,8 @@ your draw.io (Desktop, web, Confluence, Jira, VS Code).
 
 | Path | What |
 |---|---|
-| `libraries/` | The library as 7 palettes |
+| `libraries/by-diagram/` | The library as 7 palettes by diagram type |
+| `libraries/` | The library as 7 palettes by kind |
 | `library-single/SysML-v2.xml` | The same shapes as one palette |
 | `examples/` | The Mars rover example |
 | `previews/` | The pictures in this README |

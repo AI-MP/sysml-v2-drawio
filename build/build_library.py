@@ -11,6 +11,8 @@ Writes:
   libraries/SysML-v2-5-Occurrences.xml    │
   libraries/SysML-v2-6-Views.xml          │
   libraries/SysML-v2-7-Templates.xml      ┘
+  libraries/by-diagram/SysML-v2-D1-Interconnection.xml … D7-General.xml
+                                          the same shapes again, one palette per diagram type (DIAGRAMS)
   library-single/SysML-v2.xml             the same shapes as one list
   SysML-v2-shapes-overview.drawio         every shape on one page, captioned
   traceability.csv                        shape -> OMG pictures, sub-clause, production
@@ -986,6 +988,106 @@ SIDEBAR = {
     "SysML-v2.xml": "SysML v2",
 }
 
+#: The palettes by diagram type (libraries/by-diagram/): the same shapes again, arranged as the diagram an engineer
+#: draws, in the order they reach for them. A shape is named by its title and copied as it is: nothing is drawn twice,
+#: so a fix to a shape reaches both arrangements. A shape can sit in several of these palettes.
+#: The section names say "diagram", not "SysML v2 · …": the by-kind palettes use those, and both sets can be loaded.
+DIAGRAM_DIR = LIB_DIR / "by-diagram"
+_PORTS_ALL_BORDERS = [f"port · {side} border · {d}" for side in ("left", "right", "top", "bottom")
+                      for d in ("in", "out", "inout")]
+_NOTES = ["comment", "annotation (comment link)"]
+DIAGRAMS: list[tuple[str, str, list[str]]] = [
+    ("SysML-v2-D1-Interconnection.xml", "Interconnection diagram", [
+        "part", "part def", "part with compartments", "part with ports (example)", "part (reference)",
+        *_PORTS_ALL_BORDERS,
+        "port (no direction)", "port, conjugated (~)", "port (reference, on a nested part) · dotted",
+        "connection", "interface", "flow", "flow on a connection", "binding", "n-ary connection dot",
+        "proxy (feature on a border)",
+        "item", "item def", "port def", "interface def", "connection def", "flow def",
+        "connection (as a box)", "interface (as a box)", "allocate",
+        *_NOTES, "template · interconnection (parts, ports, flow)",
+    ]),
+    ("SysML-v2-D2-ActionFlow.xml", "Action flow diagram", [
+        "action", "action def", "perform action", "action with parameters (example)", "action (reference)",
+        "parameter · left border · in", "parameter · right border · out", "parameter · top border · in",
+        "parameter · bottom border · out", "parameter · left border · inout",
+        "start", "done", "terminate", "fork", "join", "decide", "merge",
+        "succession", "succession with guard", "transition from a decision", "else branch", "flow", "succession flow",
+        "binding (action parameters)",
+        "accept action", "send action", "assign action", "if action", "while loop", "for loop", "swimlane",
+        "calc", "calc def", "perform",
+        *_NOTES, "template · action flow",
+    ]),
+    ("SysML-v2-D3-Requirements.xml", "Requirements diagram", [
+        "requirement", "requirement def", "requirement def with doc", "requirement (reference)",
+        "satisfy", "verify", "dependency", "allocate", "subclassification (specializes)",
+        "satisfy requirement (as a box)", "verify requirement",
+        "part", "action",
+        "constraint", "constraint def", "constraint (reference)", "assume constraint", "require constraint",
+        "assert constraint", "assume", "require", "assert",
+        "concern", "concern def", "stakeholder", "frame concern", "frame", "concern–stakeholder link",
+        "verification", "verification def", "analysis", "analysis def",
+        "package (name in tab)",
+        *_NOTES, "template · requirement with satisfy and verify",
+    ]),
+    ("SysML-v2-D4-UseCase.xml", "Use case diagram", [
+        "use case", "use case def", "actor", "actor (as a box)", "subject", "actor or subject link",
+        "include use case", "include use case (as a box)", "subclassification (specializes)",
+        "requirement", "part", "perform",
+        *_NOTES, "template · use cases",
+    ]),
+    ("SysML-v2-D5-StateTransition.xml", "State machine diagram", [
+        "state", "state def", "state with actions", "exhibit state", "state (reference)",
+        "entry (where the state machine starts)", "entry action", "do action", "exit action",
+        "transition", "transition from a decision", "else branch", "succession between states",
+        "succession between states (dashed)",
+        "start", "done", "decide", "fork", "join", "accept action", "send action", "exhibit",
+        *_NOTES, "template · state machine",
+    ]),
+    ("SysML-v2-D6-Sequence.xml", "Sequence diagram", [
+        "lifeline", "event on a lifeline", "message", "succession (sequence)", "message on a connection",
+        "event occurrence", "event occurrence def", "event (occurrence → event)",
+        "occurrence", "occurrence def", "occurrence (reference)", "individual def", "snapshot", "timeslice",
+        "portion (occurrence ◖— snapshot/timeslice) ≈",
+        *_NOTES, "template · sequence (messages between lifelines)",
+    ]),
+    ("SysML-v2-D7-General.xml", "General diagram", [
+        "package (name in tab)", "package (name inside)", "package (imported)", "package (imported, name inside)",
+        "part def", "part def with compartments", "part", "variation part def",
+        "attribute def", "attribute", "attribute (reference)", "enum def", "enum (usage)",
+        "item def", "port def", "action def", "requirement def",
+        "subclassification (specializes)", "defined by (feature typing) ≈", "subsetting", "reference subsetting ≈",
+        "redefinition ≈", "composite membership (owner → part)", "reference membership (owner → ref)",
+        "owned membership (namespace → member)", "unowned membership (namespace → member)",
+        "import", "import all members (::*)", "import recursively (::**)",
+        "dependency", "n-ary dependency dot", "n-ary dependency · client link", "n-ary dependency · supplier link",
+        "metadata def", "metadata (on an element)", "def with a user keyword (#)", "usage with a user keyword (#)",
+        "view frame", "view frame with info compartments", "view def", "view", "viewpoint def", "viewpoint",
+        "expose", "expose all members (::*)", "expose recursively (::**)",
+        "comment", "documentation", "comment with keyword", "annotation (comment link)", "textual representation",
+        "template · part decomposition", "template · packages with import",
+    ]),
+]
+SIDEBAR.update({file: name for file, name, _ in DIAGRAMS})
+
+
+def diagrams(palettes: list[Palette]) -> list[Palette]:
+    """The by-diagram palettes, made of the shapes of *palettes* by title (DIAGRAMS)."""
+    index: dict[str, Entry] = {}
+    for p in palettes:
+        for e in p.entries:
+            if e.title in index and (index[e.title].cells, index[e.title].w, index[e.title].h) != (e.cells, e.w, e.h):
+                raise ValueError(f"two different shapes are titled {e.title!r}: name one of them apart")
+            index.setdefault(e.title, e)
+    out = []
+    for file, name, titles in DIAGRAMS:
+        missing = [t for t in titles if t not in index]
+        twice = sorted({t for t in titles if titles.count(t) > 1})
+        if missing or twice:
+            raise ValueError(f"{file}: no shape titled {missing}" if missing else f"{file}: listed twice {twice}")
+        out.append(Palette(file, name, [index[t] for t in titles]))
+    return out
+
 
 def write_library(p: Palette, out_dir: Path = LIB_DIR) -> Path:
     items = [
@@ -1088,6 +1190,14 @@ def main() -> None:
     palettes = [structure(), behaviour(), requirements(), relationships(), occurrences(), views(), templates()]
     for p in palettes:
         print(f"{write_library(p).relative_to(HERE)}  ({len(p.entries)} shapes)")
+    # The same shapes by diagram type (libraries/by-diagram/); listed first in the README.
+    DIAGRAM_DIR.mkdir(exist_ok=True)
+    by_diagram = diagrams(palettes)
+    for p in by_diagram:
+        print(f"{write_library(p, DIAGRAM_DIR).relative_to(HERE)}  ({len(p.entries)} shapes)")
+    placed = {e.title for p in by_diagram for e in p.entries}
+    rest = sorted({e.title for p in palettes for e in p.entries} - placed)
+    print(f"by diagram: {len(placed)} different shapes; only in the by-kind palettes ({len(rest)}): {', '.join(rest)}")
     # B of the A/B test: the same shapes as ONE sidebar section (a shape in two palettes, e.g. flow, once).
     single = Palette("SysML-v2.xml", "SysML v2")
     seen: set[str] = set()

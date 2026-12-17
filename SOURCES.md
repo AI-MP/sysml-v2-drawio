@@ -30,6 +30,8 @@ What the SysML v2 Shape Library for draw.io 1.0.0 is drawn from, in which versio
 
 The package holds no OMG files: no grammar, no pictures, no text from the specification. The shapes are drawn with
 draw.io's own shapes and with small stencils written for this library, in one generator (`build/build_library.py`).
+The palettes by diagram type (`libraries/by-diagram/`) are the same shapes again, copied by the generator: they add
+no source.
 OMG's pictures are named by file name only. To compare, fetch them from OMG's repository (see `README.md`, *Check it*).
 
 ## Open OMG issues that may change shapes
