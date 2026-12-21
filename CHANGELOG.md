@@ -1,21 +1,14 @@
 # Changelog
 
-## Unreleased
-
-- 7 palettes by diagram type in `libraries/by-diagram/`: Interconnection, Action flow, Requirements, Use case, State
-  machine, Sequence, General. Each holds the shapes that diagram needs, in the order you reach for them, and its
-  starter template. They are the same shapes as the palettes by kind (copied by the generator, not redrawn); 185 of
-  the 196 shapes are in at least one.
-- The README lists the palettes by diagram type first, with one-click links for them alone and for both arrangements
-  (the diagram types on top), and a preview of each.
-- The palettes by kind, the single palette and their paths are unchanged.
-
-## 1.0.0 · 2026-12-16
+## 1.0.0 · 2026-12-21
 
 First release.
 
-- 196 shapes in 7 palettes (Structure, Behaviour, Requirements, Relationships, Occurrences, Views, Templates), and the
-  same shapes as one palette.
+- 196 shapes in 7 palettes by kind (Structure, Behaviour, Requirements, Relationships, Occurrences, Views, Templates),
+  and the same shapes as one palette.
+- The same shapes in 7 palettes by diagram type in `libraries/by-diagram/` (Interconnection, Action flow,
+  Requirements, Use case, State machine, Sequence, General): each holds the shapes that diagram needs and its starter
+  template; 185 of the 196 shapes are in at least one. The README lists them first, with one-click links.
 - Ports and parameters on every border, for in, out and inout; reference ports dotted; conjugated and large ports.
 - 8 connected starter diagrams (palette 7).
 - Every shape carries `kind`, `metaclass` and `library` as shape data.

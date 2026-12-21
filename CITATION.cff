@@ -6,7 +6,7 @@ authors:
   - name: "AI Marketplace GmbH"
     website: "https://www.ki-marktplatz.com"
 version: "1.0.0"
-date-released: "2026-12-16"
+date-released: "2026-12-21"
 license: Apache-2.0
 repository-code: "https://github.com/AI-MP/sysml-v2-drawio"
 abstract: >-
